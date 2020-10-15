@@ -9,7 +9,9 @@
 > Variables are resolved at compile-time, methods are resolved at run-time.
 
 **Override Constructor**
-If the constructor is overridden in derived class, Base class constructor will be called implicitly.
+> If the constructor is overridden in derived class, Base class constructor will be called implicitly.
+
+Subclass overrides the methods of superclass but it hides the variables of superclass.
 
 ## Exception Rules:
 
