@@ -53,7 +53,7 @@ public static void main(String[] args) {
 </pre>
 
 * Static and non-static methods with same signature are not allowed in one scope
-* The static method of subclass cannot hide the instance method of superclass.
+* The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods)
 
 ## arrays
 arrays are objects. 
@@ -89,3 +89,7 @@ interface X2 extends X1 {
 
 ## StringBuilder
 StringBuilder class doesn't override equals(Object) method. So Object version is invoked, when `sb.equals` called.
+
+## 2D Array
+int[][] arr = new int[0][];
+First array size initialization is mandatory, without giving 2nd array size the code will compile. While accessing it will throw run time error.
