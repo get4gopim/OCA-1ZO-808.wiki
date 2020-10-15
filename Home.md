@@ -13,7 +13,7 @@ If the constructor is overridded in derived class, Base class constructor will b
 
 ## Exception Rules:
 
-Override Function
+#### Override Function
 
 **If the superclass method does not declare an exception**
 > If the superclass method does not declare an exception, subclass overridden method cannot declare the checked exception but it can declare unchecked exception.
@@ -21,6 +21,6 @@ Override Function
 **If the superclass method declares an exception**
 > If the superclass method declares an exception, subclass overridden method can declare <u>same, subclass exception or no exception<u> but cannot declare parent exception.
 
-Override Constructor
+#### Override Constructor
 
 If the base class constructor throws checked exception, then derived class constructor should capture the same or parent exception. Since the base constructor will be called implicitly.
