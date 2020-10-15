@@ -52,3 +52,10 @@ If choice is between implicit casting and variable arguments, then implicit cast
 m('A'); is tagged to m(int) as 'A' is char literal and implicitly casted to int.
 
 m('A', 'B'); is tagged to m(int, int) as 'A' and 'B' are char literals and implicitly casted to int.
+
+## interface - static methods
+Static method may be invoked on containing interface class only.
+It can't be overrided. It can't be invoked by its subclass.
+
+
+
