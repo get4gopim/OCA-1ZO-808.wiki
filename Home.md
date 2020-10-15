@@ -9,7 +9,7 @@
 > Variables are resolved at compile-time, methods are resolved at run-time.
 
 **Override Constructor**
-If the constructor is overridded in derived class, Base class constructor will be called implicitly.
+If the constructor is overridden in derived class, Base class constructor will be called implicitly.
 
 ## Exception Rules:
 
@@ -55,8 +55,11 @@ m('A', 'B'); is tagged to m(int, int) as 'A' and 'B' are char literals and impli
 
 ## interface - static methods
 Static method may be invoked on containing interface class only.
-It can't be overrided. It can't be invoked by its subclass.
+It can't be overridden. It can't be invoked by its subclass.
 
 
 ## interface - default methods
-It can be overrided.
+It can be overridden.
+
+## StringBuilder
+StringBuilder class doesn't override equals(Object) method. So Object version is invoked, when `sb.equals` called.
