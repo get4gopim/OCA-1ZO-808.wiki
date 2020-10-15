@@ -25,5 +25,30 @@ If the constructor is overridded in derived class, Base class constructor will b
 
 If the base class constructor throws checked exception, then derived class constructor should capture the same or parent exception. Since the base constructor will be called implicitly.
 
-## this keyword
+## this
 this keyword can be used to refer static variables as well.
+
+## static
+> For invoking static fields, object is not needed, therefore even if interface reference refers to null, accessing its variables via null reference  doesn't throw NullPoionterException.
+
+<pre>
+public interface Super {
+    String name = "SUPER"; // Implicitly public, static and final
+}
+
+public static void main(String[] args) {
+    Sub sub = null;
+    System.out.println(sub.name); // Valid
+}
+</pre>
+
+## arrays
+arrays are objects. 
+`Counter [] arr = new Counter[2];`
+
+## casting
+If choice is between implicit casting and variable arguments, then implicit casting takes precedence because variable arguments syntax was added in Java 5 version.
+
+m('A'); is tagged to m(int) as 'A' is char literal and implicitly casted to int.
+
+m('A', 'B'); is tagged to m(int, int) as 'A' and 'B' are char literals and implicitly casted to int.
