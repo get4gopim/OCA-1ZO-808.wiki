@@ -58,4 +58,5 @@ Static method may be invoked on containing interface class only.
 It can't be overrided. It can't be invoked by its subclass.
 
 
-
+## interface - default methods
+It can be overrided.
