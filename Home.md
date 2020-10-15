@@ -27,6 +27,14 @@ Subclass overrides the methods of superclass but it hides the variables of super
 
 If the base class constructor throws checked exception, then derived class constructor should capture the same or parent exception. Since the base constructor will be called implicitly.
 
+#### multi-catch syntax
+* Multi catch exceptions are not related to each other in multi-level inheritance, hence this multi-catch syntax is valid.
+* Order of exceptions in multi-catch syntax doesn't matter.
+<pre>
+catch(IOException | SQLException ex) { }
+catch(SQLException | IOException ex) { }
+</pre>
+
 ## this
 this keyword can be used to refer static variables as well.
 
