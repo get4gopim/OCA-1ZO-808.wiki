@@ -42,6 +42,8 @@ public static void main(String[] args) {
 }
 </pre>
 
+Static and non-static methods with same signature are not allowed in one scope
+
 ## arrays
 arrays are objects. 
 `Counter [] arr = new Counter[2];`
@@ -56,7 +58,6 @@ m('A', 'B'); is tagged to m(int, int) as 'A' and 'B' are char literals and impli
 ## interface - static methods
 Static method may be invoked on containing interface class only.
 It can't be overridden. It can't be invoked by its subclass.
-
 
 ## interface - default methods
 It can be overridden.
