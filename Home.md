@@ -62,5 +62,19 @@ It can't be overridden. It can't be invoked by its subclass.
 ## interface - default methods
 It can be overridden.
 
+An interface in java can override the default method of super type with abstract modifier.
+
+<pre>
+interface X1 {
+    default void print() {
+        System.out.println("X1");
+    }
+}
+
+interface X2 extends X1 {
+    void print();
+}
+</pre>
+
 ## StringBuilder
 StringBuilder class doesn't override equals(Object) method. So Object version is invoked, when `sb.equals` called.
