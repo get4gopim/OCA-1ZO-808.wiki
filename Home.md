@@ -52,7 +52,8 @@ public static void main(String[] args) {
 }
 </pre>
 
-Static and non-static methods with same signature are not allowed in one scope
+* Static and non-static methods with same signature are not allowed in one scope
+* The static method of subclass cannot hide the instance method of superclass.
 
 ## arrays
 arrays are objects. 
