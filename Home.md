@@ -24,3 +24,6 @@ If the constructor is overridded in derived class, Base class constructor will b
 #### Override Constructor
 
 If the base class constructor throws checked exception, then derived class constructor should capture the same or parent exception. Since the base constructor will be called implicitly.
+
+## this keyword
+this keyword can be used to refer static variables as well.
