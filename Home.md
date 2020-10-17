@@ -70,6 +70,8 @@ m('A', 'B'); is tagged to m(int, int) as 'A' and 'B' are char literals and impli
 Static method may be invoked on containing interface class only.
 It can't be overridden. It can't be invoked by its subclass.
 
+[public final] static variables defined in interface can be accessed from its sub class.
+
 ## interface - default methods
 It can be overridden.
 
