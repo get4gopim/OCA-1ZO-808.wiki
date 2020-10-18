@@ -95,3 +95,9 @@ StringBuilder class doesn't override equals(Object) method. So Object version is
 ## 2D Array
 int[][] arr = new int[0][];
 First array size initialization is mandatory, without giving 2nd array size the code will compile. While accessing it will throw run time error.
+
+## main() Method
+Valid Main Methods:
+* public static void main(String [] args) {}
+* static public void main(String [] args) {}
+* public static final void main(String... args) {}
