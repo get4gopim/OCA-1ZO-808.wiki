@@ -55,6 +55,20 @@ public static void main(String[] args) {
 * Static and non-static methods with same signature are not allowed in one scope and this causes conflict (compilation error will occur).
 * The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods).
 
+<pre>
+class M {
+    public void main(String[] args) { 
+        System.out.println("M");
+    }
+}
+ 
+class N extends M {
+    public static void main(String[] args) { // Compilation Error
+        new M().main(args); 
+    }
+}
+</pre>
+
 ## arrays
 arrays are objects. 
 `Counter [] arr = new Counter[2];`
