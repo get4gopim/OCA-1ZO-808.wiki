@@ -52,8 +52,8 @@ public static void main(String[] args) {
 }
 </pre>
 
-* Static and non-static methods with same signature are not allowed in one scope
-* The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods)
+* Static and non-static methods with same signature are not allowed in one scope and this causes conflict (compilation error will occur).
+* The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods).
 
 ## arrays
 arrays are objects. 
