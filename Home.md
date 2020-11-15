@@ -5,6 +5,10 @@
 **Override Function**
 > In this case suppose a parent and child class both have same name of function with own definition. But which function will execute it depends on object type not on reference type on run time.
 
+**_2 rules related to return types of overriding method:_**
+* If return type of overridden method is of primitive type, then overriding method should use same primitive type.
+* If return type of overridden method is of reference type, then overriding method can use same reference type or its sub-type (also known as covariant return type).
+
 **Override Variable**
 > Variables are resolved at compile-time, methods are resolved at run-time.
 
