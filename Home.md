@@ -58,6 +58,7 @@ public static void main(String[] args) {
 
 * Static and non-static methods with same signature are not allowed in one scope and this causes conflict (compilation error will occur).
 * The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods).
+* Static method may be invoked on containing interface class only, it cannot be invoked using it references.
 
 <pre>
 class M {
