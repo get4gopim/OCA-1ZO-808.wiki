@@ -15,7 +15,7 @@
 **Override Constructor**
 > If the constructor is overridden in derived class, Base class constructor will be called implicitly.
 
-Subclass overrides the methods of superclass but it hides the variables of superclass.
+Subclass overrides the methods of superclass but it hides the variables of superclass. There is no rules related to hiding (type and access modifier can be changed).
 
 ## Exception Rules:
 
