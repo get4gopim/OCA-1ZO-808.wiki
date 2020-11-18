@@ -43,7 +43,7 @@ catch(SQLException | IOException ex) { }
 this keyword can be used to refer static variables as well.
 
 ## static
-> For invoking static fields, object is not needed, therefore even if interface reference refers to null, accessing its variables via null reference  doesn't throw NullPoionterException.
+> For invoking static fields, object is not needed, therefore even if interface reference refers to null, accessing its variables via null reference  doesn't throw NullPoionterException. This applies to both interface and super class.
 
 <pre>
 public interface Super {
@@ -59,7 +59,7 @@ public static void main(String[] args) {
 * Static and non-static methods with same signature are not allowed in one scope and this causes conflict (compilation error will occur).
 This applies for class-class inheritance. This doesn't apply for interface-class inheritance. 
 * The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods).
-* Super class static method can be invoked using its 
+* Super class static method can be invoked using its references (even null reference will work). Since static methods cannot be overridden, so actual CLASS containing static method will be invoked.
 * Interface Static method may be invoked on containing interface class only, it cannot be invoked using it references.
 
 <pre>
