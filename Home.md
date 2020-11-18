@@ -124,5 +124,5 @@ Valid Main Methods:
 * public static final void main(String... args) {}
 
 
-# Variable arguments (char... args)
+## Variable arguments (char... args)
 If choice is between implicit casting and variable arguments, then implicit casting takes precedence because variable arguments syntax was added in Java 5 version.
