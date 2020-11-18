@@ -46,7 +46,7 @@ this keyword can be used to refer static variables as well.
 > For invoking static fields, object is not needed, therefore even if interface reference refers to null, accessing its variables via null reference  doesn't throw NullPoionterException. This applies to both interface and super class.
 
 <pre>
-public interface Super {
+interface Super {
     String name = "SUPER"; // Implicitly public, static and final
 }
 
