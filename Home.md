@@ -122,3 +122,7 @@ Valid Main Methods:
 * public static void main(String [] args) {}
 * static public void main(String [] args) {}
 * public static final void main(String... args) {}
+
+
+# Variable arguments (char... args)
+If choice is between implicit casting and variable arguments, then implicit casting takes precedence because variable arguments syntax was added in Java 5 version.
