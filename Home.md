@@ -203,3 +203,6 @@ public class Test {
 ## Concurrency
 
 * `new CyclicBarrier(2, match);` means 2 threads must call await() so that Cyclic Barrier is tripped and barrier action is executed, this means run() method of thread referred by match is invoked and this will print expected output on to the console. 
+
+* `Executors.newSingleThreadExecutor();` creates an Executor that uses a single worker thread. 
+When `es.shutdown();` is not invoked, the program won't be terminated.
