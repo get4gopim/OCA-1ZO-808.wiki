@@ -206,3 +206,20 @@ public class Test {
 
 * `Executors.newSingleThreadExecutor();` creates an Executor that uses a single worker thread. 
 When `es.shutdown();` is not invoked, the program won't be terminated.
+
+### AtomicInteger
+
+* AtomicInteger overrides toString() method hence when ai is passed to println method, its value is printed.
+
+
+`ai.addAndGet(1)` first adds 1 (10+1) and returns 11. 'ai' also prints 11. 
+
+`ai.getAndAdd(1)` first returns 10 and then adds 1. 
+
+`ai.getAndIncrement()` first returns 10 and then adds 1. 
+
+`ai.incrementAndGet()` increments the value by 1 (10+1) and returns 11. 
+
+`ai.incrementAndGet(1)` causes compilation failure. 
+
+`ai.get()` returns the current value of ai. 
