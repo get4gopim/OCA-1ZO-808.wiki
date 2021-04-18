@@ -162,3 +162,32 @@ If choice is between implicit casting and variable arguments, then implicit cast
 * rs.afterLast() -> Move end of the result set after last row
 * rs.beforeFirst() -> Move front of the result set before first row
 
+## Variable Type Inference
+* var is not a keyword so it can be used as variable name.
+<pre>
+   var var = 10; // allowed
+</pre>
+
+* var is not allowed in method return type and method parameters
+<pre>
+  public var add(var param1, var param2) { }   // not allowed
+</pre>
+
+* var is not allowed for class instance variable and static variables.
+<pre>
+public class Test {
+
+    var count = 0; // not allowed
+    static var max = 0; // not allowed
+
+    public static void main(String[] args) throws Exception {
+        final var count = 0; // allowed
+    }
+}
+</pre>
+
+* var can be used for Objects too.
+<pre>
+   var list = new ArrayList<String>(); // arrayList class with String TYPED.
+   var list = new ArrayList<>(); // empty <> operator will lead arrayList class with Object TYPED.
+</pre>
