@@ -173,7 +173,7 @@ If choice is between implicit casting and variable arguments, then implicit cast
   public var add(var param1, var param2) { }   // not allowed
 </pre>
 
-* var is not allowed for class instance variable and static variables.
+* var is not allowed for class instance variable and static variables. But it is allowed inside method. final keyword can be used along with var type inside method.
 <pre>
 public class Test {
 
