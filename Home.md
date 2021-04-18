@@ -129,6 +129,7 @@ If choice is between implicit casting and variable arguments, then implicit cast
 
 ## JDBC Basics
 
+* All column / row index starts with 1 (NOT 0)
 * Method createStatement is overloaded:
 
 1. createStatement()
