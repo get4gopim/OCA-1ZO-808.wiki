@@ -199,3 +199,7 @@ public class Test {
    var list = new ArrayList<String>(); // arrayList class with String TYPED.
    var list = new ArrayList<>(); // empty <> operator will lead arrayList class with Object TYPED.
 </pre>
+
+## Concurrency
+
+* `new CyclicBarrier(2, match);` means 2 threads must call await() so that Cyclic Barrier is tripped and barrier action is executed, this means run() method of thread referred by match is invoked and this will print expected output on to the console. 
