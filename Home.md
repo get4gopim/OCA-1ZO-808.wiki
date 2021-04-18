@@ -223,3 +223,11 @@ When `es.shutdown();` is not invoked, the program won't be terminated.
 `ai.incrementAndGet(1)` causes compilation failure. 
 
 `ai.get()` returns the current value of ai. 
+
+### ForkJoinPool
+* RecursiveTask is used to define tasks which returns a value 
+* where as RecursiveAction is used to define tasks that don't return a value.
+* As RecursiveAction and RecursiveTask extend from ForkJoinTask, hence their instances can also be passed to the invoke method.
+* After invoking fork() on 1st subtask, it is necessary to invoke join() on 1st subtask and compute() on 2nd subtask.
+* The order of execution of calling join() and compute() on divided subtasks is important in a fork/join framework. 
+* First invoke compute() on 2nd subtask and then join() on 1st subtask.
