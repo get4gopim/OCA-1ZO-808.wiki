@@ -163,7 +163,14 @@ If choice is between implicit casting and variable arguments, then implicit cast
 * rs.afterLast() -> Move end of the result set after last row
 * rs.beforeFirst() -> Move front of the result set before first row
 
+
+***
+
+
+# Java 11 (IZ0-819-J)
+
 ## Variable Type Inference
+
 * var is not a keyword so it can be used as variable name.
 <pre>
    var var = 10; // allowed
