@@ -231,3 +231,7 @@ When `es.shutdown();` is not invoked, the program won't be terminated.
 * After invoking fork() on 1st subtask, it is necessary to invoke join() on 1st subtask and compute() on 2nd subtask.
 * The order of execution of calling join() and compute() on divided subtasks is important in a fork/join framework. 
 * First invoke compute() on 2nd subtask and then join() on 1st subtask.
+
+## Enum
+* Java enums cannot extend from another class or enum but an enum can implement interfaces.
+* All java enums implicitly extend from java.lang.Enum class (and not from java.util.Enum class)
