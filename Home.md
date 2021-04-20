@@ -235,3 +235,4 @@ When `es.shutdown();` is not invoked, the program won't be terminated.
 ## Enum
 * Java enums cannot extend from another class or enum but an enum can implement interfaces.
 * All java enums implicitly extend from <u>java.lang.Enum</u> class.
+* The natural order for enum elements is the sequence in which they are defined.
