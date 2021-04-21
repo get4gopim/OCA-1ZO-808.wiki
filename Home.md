@@ -273,7 +273,7 @@ public class Test {
 }
 
 Output: 44
-<pre>
+</pre>
 
 @Target has value attribute of ElementType[] type and enum ElementType has 11 constants:
 
