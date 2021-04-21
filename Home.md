@@ -239,3 +239,40 @@ When `es.shutdown();` is not invoked, the program won't be terminated.
 
 ## Stream
 * IntStream.range(int start, int end) => start is inclusive and end is exclusive and incremental step is 1. So, stream consists of value from 1 to 9 and these values are printed by forEach method.
+
+## Annotation
+To create an annotation, use "@interface"
+
+@Retention has value attribute of RetentionPolicy type and enum RetentionPolicy has 3 constants:
+
+- RetentionPolicy.SOURCE
+
+- RetentionPolicy.CLASS
+
+- RetentionPolicy.RUNTIME
+
+
+@Target has value attribute of ElementType[] type and enum ElementType has 11 constants:
+
+ElementType.TYPE
+
+ElementType.FIELD
+
+ElementType.METHOD
+
+ElementType.PARAMETER
+
+ElementType.CONSTRUCTOR
+
+ElementType.LOCAL_VARIABLE
+
+ElementType.ANNOTATION_TYPE
+
+ElementType.PACKAGE
+
+ElementType.TYPE_PARAMETER
+
+ElementType.TYPE_USE
+
+ElementType.MODULE
+
