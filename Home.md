@@ -245,12 +245,35 @@ To create an annotation, use "@interface"
 
 @Retention has value attribute of RetentionPolicy type and enum RetentionPolicy has 3 constants:
 
-- RetentionPolicy.SOURCE
+- RetentionPolicy.SOURCE : Only for the source file but discarded by the compiler
 
-- RetentionPolicy.CLASS
+- RetentionPolicy.CLASS: Available in the .class file but not to the VM [default behavior]
 
-- RetentionPolicy.RUNTIME
+- RetentionPolicy.RUNTIME: Available in the .class file and also to the VM, so that annotations can be read reflectively
 
+<pre>
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.CLASS)
+public @interface Rating {
+    String name() default "Udayan";
+    int value() default 40;
+}
+
+@Rating(3)
+interface Printable {
+    void print(String msg);
+}
+
+@Rating(44)
+public class Test {
+    public static void main(String[] args) {
+        var arr = Test.class.getAnnotationsByType(Rating.class);
+        System.out.println(arr[0].value());
+    }
+}
+
+Output: 44
+<pre>
 
 @Target has value attribute of ElementType[] type and enum ElementType has 11 constants:
 
@@ -275,4 +298,10 @@ To create an annotation, use "@interface"
 * ElementType.TYPE_USE
 
 * ElementType.MODULE
+
+---
+* Type of attribute could be of following:
+<pre>
+    primitive, String, java.lang.Class, Enum, Annotation, an array of all the previous type.
+</pre>
 
