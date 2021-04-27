@@ -1,5 +1,8 @@
 # Welcome to the OCA-1ZO-808 wiki!
 
+## Operator Precendence
+![Operator Precendence](https://qphs.fs.quoracdn.net/main-qimg-0755200da1dbafd34d3b0909ec3a2369-c)
+
 ## Overriding Rules:
 
 **Override Function**
