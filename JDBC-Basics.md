@@ -34,3 +34,18 @@
 * rs.afterLast() -> Move end of the result set after last row
 * rs.beforeFirst() -> Move front of the result set before first row
 
+### setNull
+
+<pre>
+void setNull(int parameterIndex,
+           int sqlType)
+             throws SQLException
+</pre>
+
+Sets the designated parameter to SQL NULL.
+
+Note: You must specify the parameter's SQL type.
+
+Parameters:
+* parameterIndex - the first parameter is 1, the second is 2, ...
+* sqlType - the SQL type code defined in **java.sql.Types**
