@@ -7,3 +7,6 @@
 * Non-static nested classes (aka inner classes) can contain final static fields (but not static methods).
 * A class defined inside an interface is implicitly static.
 
+## Interface
+* You can, however, re-declare a static method of a super interface as a default method in the sub interface.
+
