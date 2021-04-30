@@ -90,6 +90,32 @@ public class Test {
 * Compiler doesn't issue any warning for codes tagged with @Deprecated annotation. Usage of deprecated methods in calling class or @Overrideed method will give warning by compiler.
 * @SuppressWarnings({"deprecation", "removal"}) - use this to remove both deprecated and removal warnings.
 
+### Allowed Annotation
+* While using applying annotation to lambda parameter, the type of the parameter must also be present.
+<pre>
+@Retention(value=RUNTIME) 
+@Target(value={TYPE_USE,TYPE_PARAMETER}) 
+public @interface NonNull {     
+}
+
+@NonNull String str = ""; // instance or class fields
+
+var str = (@NonNull String) ""; // variable declaration
+
+Function<Integer, String> f = ( @NonNull Integer val ) -> Integer.toHexString(val); // lamda
+
+Function<Integer, String> f = ( @NonNull var val ) -> Integer.toHexString(val); // lamda with type inference
+</pre>
+
+### NOT Allowed Annotation
+<pre>
+Function<Integer, String> f = ( Integer @NonNull val ) -> Integer.toHexString(val);
+
+Function<Integer, String> f = ( var @NonNull val ) -> Integer.toHexString(val);
+
+Function<Integer, String> f = ( @NonNull val ) -> Integer.toHexString(val);
+</pre>
+
 ### @SafeVarargs
 
 @SafeVarargs annotation can be applied to methods and constructors only it causes error if:
