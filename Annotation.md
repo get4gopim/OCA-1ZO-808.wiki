@@ -122,6 +122,18 @@ BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, var b)-> a+b; // one
 BinaryOperator<Integer> bin = ( @DebugInfo("lambda") Integer a, Integer b)-> a+b; 
 
 BinaryOperator<Integer> bin = ( @DebugInfo("lambda1") Integer a, @DebugInfo("lambda1") Integer b)-> a+b;
+
+var str = "Hello"+ (@Interned String) "World";
+
+@Target(value= { ElementType.TYPE_USE, ElementType.TYPE_PARAMETER })
+@interface Meals { // It can be applied to a field, method parameter, or method return type.
+
+}
+
+@Interned Account acct = new Account();
+
+Account acct = new @Interned Account();
+
 </pre>
 
 ### NOT Allowed Annotation
@@ -135,6 +147,11 @@ Function<Integer, String> f = ( @NonNull val ) -> Integer.toHexString(val);
 BinaryOperator<Integer> bin = @DebugInfo("lambda")( a, b)-> a+b;
 
 BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, Integer b)-> a+b; // because you cannot mix var and explicit types in lambda.
+
+
+var str = "Hello"+ (@Interned) "World";
+
+Account acct = @Interned new Account();
 </pre>
 
 ### @SafeVarargs
