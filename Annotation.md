@@ -99,6 +99,8 @@ public class Test {
 
 Although you can pass any string value to the SuppressWarnings annotation (unrecognized values are ignored), the Java specification mandates only three values - **unchecked, deprecation, and removal**. Different compilers and IDEs may support other values in addition to these three.  There is no rule that says the value "all" has to supress all warnings (although a compiler or an IDE may do that upon seeing this value.)
 
+* Compiler generates the "unchecked or unsafe operations" warning when it notices the possibility of a collection getting corrupt due to insertion of incompatible elements. In the given code, since the variable l uses a raw List, the compiler cannot know what kind of elements this list is supposed to contain. So, when you try to add a String to it, the compiler thinks that this might corrupt the list and generates a warning. If you are sure that it is ok to add strings to this list, you can apply @SuppressWarnings("unchecked") to the method to suppress this warning.
+
 ### Allowed Annotation
 * While using applying annotation to lambda parameter, the type of the parameter must also be present.
 * Lamda input params can be annotated, one can be annotated and other can be normal.
