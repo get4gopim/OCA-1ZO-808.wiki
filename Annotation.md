@@ -86,6 +86,7 @@ public class Test {
 </pre>
 
 * `@Repeatable(ChessRules.class)` annotation indicates that containing annotation type is ChessRules, so repeating @ChessRule annotations is stored in an @ChessRules annotation.
+* @Deprecated can be used on several things. Its target can be a CONSTRUCTOR, FIELD, LOCAL_VARIABLE, METHOD, PACKAGE, MODULE, PARAMETER,TYPE.
 * @Deprecated annotation has 2 attributes: 'since' and 'forRemoval'. Default value of 'since' is empty string "" and  default value of 'forRemoval' is false.
 * Compiler doesn't issue any warning for codes tagged with @Deprecated annotation. Usage of deprecated methods in calling class or @Overrideed method will give warning by compiler.
 
@@ -137,7 +138,7 @@ BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, Integer b)-> a+b; //
 
 ### @SafeVarargs
 
-@SafeVarargs annotation can be applied to methods and constructors only it causes error if:
+@SafeVarargs annotation can be applied to **methods and constructors** only it causes error if:
 
 - If it is applied to a fixed arity method/constructor
 <pre>@SafeVarargs public Test(String msg) {}</pre>
