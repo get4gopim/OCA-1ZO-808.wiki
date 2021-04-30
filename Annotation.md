@@ -95,7 +95,7 @@ public class Test {
 ### SuppressWarnings
 
 * @SuppressWarnings({"deprecation", "removal"}) - use this to remove both deprecated and removal warnings.
-* @SuppressWarnings("all") 
+* @SuppressWarnings("all") - no meaning, only these are allowed: **unchecked, deprecation, and removal**
 
 Although you can pass any string value to the SuppressWarnings annotation (unrecognized values are ignored), the Java specification mandates only three values - **unchecked, deprecation, and removal**. Different compilers and IDEs may support other values in addition to these three.  There is no rule that says the value "all" has to supress all warnings (although a compiler or an IDE may do that upon seeing this value.)
 
