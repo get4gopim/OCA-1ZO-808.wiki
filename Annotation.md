@@ -159,3 +159,32 @@ public class Test {
     @SafeVarargs final Integer sum(Integer... integers) {return null;} //Line n5 - final instance method
 }
 </pre>
+
+## @Repeatable
+<pre>
+@interface Meals { 
+    Meal[] value(); 
+    String course() default "maincourse"; 
+} 
+
+@Repeatable(Meals.class) 
+@interface Meal { 
+    int id() default 0; 
+    String name(); 
+}
+</pre>
+* The value of the @Repeatable meta-annotation, in parentheses, is the type of the container annotation that the Java compiler generates to store repeating annotations.  
+* Containing annotation type must have a value element with an array type. 
+* The component type of the array type must be the repeatable annotation type.  It is possible to use other elements in the container annotation but they must have default values.
+
+<pre>
+@Meals(value={@Meal(name="sandwich"), @Meal(name="fries") }, course="starter")
+
+OR
+
+@Meal(name="sandwich")  @Meal(name="fries")
+
+OR
+
+@Meal(id=1, name="fries") @Meal(name="fries")
+</pre>
