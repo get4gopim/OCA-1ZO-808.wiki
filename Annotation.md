@@ -179,12 +179,21 @@ public class Test {
 
 <pre>
 @Meals(value={@Meal(name="sandwich"), @Meal(name="fries") }, course="starter")
+public void display() {
 
-OR
+}
 
-@Meal(name="sandwich")  @Meal(name="fries")
 
-OR
+@Meal(name="sandwich")  
+@Meal(name="fries")
+public void display() {
 
-@Meal(id=1, name="fries") @Meal(name="fries")
+}
+
+
+@Meal(id=1, name="fries") 
+@Meal(name="fries")
+public void display() {
+
+}
 </pre>
