@@ -107,7 +107,7 @@ Function<Integer, String> f = ( @NonNull Integer val ) -> Integer.toHexString(va
 
 Function<Integer, String> f = ( @NonNull var val ) -> Integer.toHexString(val); // lamda with type inference
 
-BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, var b)-> a+b;
+BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, var b)-> a+b; // one variable can be annotated and other can be normal
 
 BinaryOperator<Integer> bin = ( @DebugInfo("lambda") Integer a, Integer b)-> a+b; 
 
@@ -124,7 +124,7 @@ Function<Integer, String> f = ( @NonNull val ) -> Integer.toHexString(val);
 
 BinaryOperator<Integer> bin = @DebugInfo("lambda")( a, b)-> a+b;
 
-BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, Integer b)-> a+b; because you cannot mix var and explicit types in lambda.
+BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, Integer b)-> a+b; // because you cannot mix var and explicit types in lambda.
 </pre>
 
 ### @SafeVarargs
