@@ -66,7 +66,7 @@ Output: 44
 * The order of values for the elements is not important.
 * When @Target annotation is not specified in the definition, it will be assumed that this annotation is applicable to all places where annotations can be used.
 * You cannot omit the name of any element, if you are specifying values for more than one element. So, you must write value="value" instead of just "value".
-* At the same time, when annotation contains only one element that is named as value then you con omit the name.
+* At the same time, when annotation contains only one element that is named as `value` then you con omit the name when it is used.
 <pre>
 @Retention(RetentionPolicy.CLASS)
 public @interface Rating {
