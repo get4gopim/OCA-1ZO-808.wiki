@@ -92,6 +92,7 @@ public class Test {
 
 ### Allowed Annotation
 * While using applying annotation to lambda parameter, the type of the parameter must also be present.
+* Lamda input params can be annotated, one can be annotated and other can be normal.
 <pre>
 @Retention(value=RUNTIME) 
 @Target(value={TYPE_USE,TYPE_PARAMETER}) 
@@ -105,6 +106,12 @@ var str = (@NonNull String) ""; // variable declaration
 Function<Integer, String> f = ( @NonNull Integer val ) -> Integer.toHexString(val); // lamda
 
 Function<Integer, String> f = ( @NonNull var val ) -> Integer.toHexString(val); // lamda with type inference
+
+BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, var b)-> a+b;
+
+BinaryOperator<Integer> bin = ( @DebugInfo("lambda") Integer a, Integer b)-> a+b; 
+
+BinaryOperator<Integer> bin = ( @DebugInfo("lambda1") Integer a, @DebugInfo("lambda1") Integer b)-> a+b;
 </pre>
 
 ### NOT Allowed Annotation
@@ -114,6 +121,10 @@ Function<Integer, String> f = ( Integer @NonNull val ) -> Integer.toHexString(va
 Function<Integer, String> f = ( var @NonNull val ) -> Integer.toHexString(val);
 
 Function<Integer, String> f = ( @NonNull val ) -> Integer.toHexString(val);
+
+BinaryOperator<Integer> bin = @DebugInfo("lambda")( a, b)-> a+b;
+
+BinaryOperator<Integer> bin = ( @DebugInfo("lambda") var a, Integer b)-> a+b; because you cannot mix var and explicit types in lambda.
 </pre>
 
 ### @SafeVarargs
