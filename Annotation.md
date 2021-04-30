@@ -174,7 +174,7 @@ public class Test {
 }
 </pre>
 * The value of the @Repeatable meta-annotation, in parentheses, is the type of the container annotation that the Java compiler generates to store repeating annotations.  
-* Containing annotation type must have a value element with an array type. 
+* Containing annotation type must have a value element with an array type. In this case The name of the Meal[] array should be named as `value`, **not with any other name.**
 * The component type of the array type must be the repeatable annotation type.  It is possible to use other elements in the container annotation but they must have default values.
 
 <pre>
