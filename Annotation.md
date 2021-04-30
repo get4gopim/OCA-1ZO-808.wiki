@@ -85,7 +85,6 @@ public class Test {
 @DebugInfo(params={"index"}, date="01/01/2019")
 </pre>
 
-* `@Repeatable(ChessRules.class)` annotation indicates that containing annotation type is ChessRules, so repeating @ChessRule annotations is stored in an @ChessRules annotation.
 * @Deprecated can be used on several things. Its target can be a CONSTRUCTOR, FIELD, LOCAL_VARIABLE, METHOD, PACKAGE, MODULE, PARAMETER,TYPE.
 * @Deprecated annotation has 2 attributes: 'since' and 'forRemoval'. Default value of 'since' is empty string "" and  default value of 'forRemoval' is false.
 * Compiler doesn't issue any warning for codes tagged with @Deprecated annotation. Usage of deprecated methods in calling class or @Overrideed method will give warning by compiler.
@@ -162,20 +161,20 @@ public class Test {
 
 ## @Repeatable
 <pre>
-@interface Meals { 
-    Meal[] value(); 
-    String course() default "maincourse"; 
+@interface Meals { // container annotation
+    Meal[] value(); // must be named as value()
+    String course() default "maincourse"; // must have default values
 } 
 
 @Repeatable(Meals.class) 
-@interface Meal { 
+@interface Meal { // 
     int id() default 0; 
     String name(); 
 }
 </pre>
 * The value of the @Repeatable meta-annotation, in parentheses, is the type of the container annotation that the Java compiler generates to store repeating annotations.  
 * Containing annotation type must have a value element with an array type. In this case The name of the Meal[] array should be named as `value`, **not with any other name.**
-* The component type of the array type must be the repeatable annotation type.  It is possible to use other elements in the container annotation but they must have default values.
+* The component type of the array type must be the repeatable annotation type.  It is possible to use **other elements in the container annotation but they must have default values**.
 
 <pre>
 @Meals(value={@Meal(name="sandwich"), @Meal(name="fries") }, course="starter")
