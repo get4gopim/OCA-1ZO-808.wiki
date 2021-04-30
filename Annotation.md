@@ -63,6 +63,28 @@ Output: 44
     primitive, String, java.lang.Class, Enum, Annotation, an array of all the previous type.
 </pre>
 
+* The order of values for the elements is not important.
+* When @Target annotation is not specified in the definition, it will be assumed that this annotation is applicable to all places where annotations can be used.
+* You cannot omit the name of any element, if you are specifying values for more than one element. So, you must write value="value" instead of just "value".
+* At the same time, when annotation contains only one element that is named as value then you con omit the name.
+<pre>
+@Retention(RetentionPolicy.CLASS)
+public @interface Rating {
+    int value();
+}
+
+@Rating(44)
+public class Test {
+    
+}
+</pre>
+* When params is defined as a String[] (array). So, you can either use a single string such as used in this option or a String array such as `params={"index"}` or `params={"index1", "whatever"}` or even `params={}`.  Value and depth elements have default values so, the value for these elements can be omitted.
+<pre>
+@DebugInfo(date = "2019", params = "index")
+
+@DebugInfo(params={"index"}, date="01/01/2019")
+</pre>
+
 * `@Repeatable(ChessRules.class)` annotation indicates that containing annotation type is ChessRules, so repeating @ChessRule annotations is stored in an @ChessRules annotation.
 * @Deprecated annotation has 2 attributes: 'since' and 'forRemoval'. Default value of 'since' is empty string "" and  default value of 'forRemoval' is false.
 * Compiler doesn't issue any warning for codes tagged with @Deprecated annotation. Usage of deprecated methods in calling class or @Overrideed method will give warning by compiler.
