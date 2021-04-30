@@ -33,6 +33,9 @@ public class Test {
 Output: 44
 </pre>
 
+* @Target is not Repeatable annotation, therefore it can appear only once.
+
+
 @Target has value attribute of ElementType[] type and enum ElementType has 11 constants:
 
 * ElementType.TYPE
