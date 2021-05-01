@@ -1,6 +1,6 @@
 # Collections
 
-## List.of
+## List Methods
 
 * `of` method Provides a convenient way to create unmodifiable lists/sets.
 *  Thus, an attempt to add/remove/sort their elements will cause an java.lang.UnsupportedOperationException to be thrown at runtime.
