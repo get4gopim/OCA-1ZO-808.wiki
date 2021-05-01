@@ -39,7 +39,9 @@ books.stream().sorted().forEach(b->System.out.println(b.getIsbn()));
 * This applies to `Collections.sort(movies);` as well
 
 ## Generics
-<pre>
+
+
+<em>
 class Game{ }
 class Cricket extends Game{ }
 class Instrument{ }
@@ -73,5 +75,4 @@ class MidiPlayer1 implements MusicPlayer {
     @Override
     public void play(Object o) { }
 }
-
-</pre>
+</em>
