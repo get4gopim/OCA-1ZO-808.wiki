@@ -200,11 +200,6 @@ When `es.shutdown();` is not invoked, the program won't be terminated.
 * The order of execution of calling join() and compute() on divided subtasks is important in a fork/join framework. 
 * First invoke compute() on 2nd subtask and then join() on 1st subtask.
 
-## Enum
-* Java enums cannot extend from another class or enum but an enum can implement interfaces.
-* All java enums implicitly extend from <u>java.lang.Enum</u> class.
-* The natural order for enum elements is the sequence in which they are defined.
-
 ## Stream
 * IntStream.range(int start, int end) => start is inclusive and end is exclusive and incremental step is 1. So, stream consists of value from 1 to 9 and these values are printed by forEach method.
 
