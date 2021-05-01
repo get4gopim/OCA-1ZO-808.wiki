@@ -3,6 +3,16 @@
 ## Operator Precendence
 ![Operator Precendence](https://qphs.fs.quoracdn.net/main-qimg-0755200da1dbafd34d3b0909ec3a2369-c)
 
+## Classes and Objects
+* Top-level class can use only two access modifiers [public and default(don't specify anything)]. private and protected cannot be used.
+<pre>
+class M {
+}
+
+public class N { // class cannot be private or protected modifiers
+}
+</pre>
+
 ## Overriding Rules:
 
 **Override Function**
