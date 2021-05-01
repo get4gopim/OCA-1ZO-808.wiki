@@ -23,3 +23,22 @@ public class Test {
 
 Ans: HELLO is printed twice
 </pre>
+
+* Enum constant list must be the first item in an enum.
+
+<pre>
+public enum TrafficLight {
+
+    private String message; 
+
+    GREEN("go"), AMBER("slow"), RED("stop"); // Enum constants should be in first line
+
+    TrafficLight(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}
+</pre>
