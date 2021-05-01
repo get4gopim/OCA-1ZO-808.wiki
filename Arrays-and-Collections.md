@@ -14,7 +14,6 @@ List<Collection<Number>> list1 = List.of(col); // List of collection
 List<Number> list2 = List.copyOf(col); // List of numbers
 </pre>
 
-* This applies to `Collections.sort(movies);` as well
 
 * The `copyOf`, on the other hand, accepts only a Collection. It iterates through the passed Collection and adds all the elements of that Collection in the returned list/set.
 
@@ -37,3 +36,4 @@ List<Book> books = getBooksList();
 books.stream().sorted().forEach(b->System.out.println(b.getIsbn())); 
 </pre>
 
+* This applies to `Collections.sort(movies);` as well
