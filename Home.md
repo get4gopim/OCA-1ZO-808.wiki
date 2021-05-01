@@ -13,6 +13,54 @@ public class N { // class cannot be private or protected modifiers
 }
 </pre>
 
+* Order of execution
+<pre>
+class Base {
+
+    {
+        System.out.println("1"); // 1
+    }
+
+    Base() {
+        System.out.println("2"); // 2
+        Base();                  // 2.1
+    }
+
+    void Base() {
+        System.out.println("3");
+    }
+}
+
+class Derived extends Base {
+    int id = 2000;
+
+    {
+        System.out.println("4"); // 4
+    }
+
+    Derived() {
+        System.out.println("5"); // 5
+    }
+
+    void Base() {
+        System.out.println("6"); // 3
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Base base = new Derived();
+    }
+}
+
+Ans: 
+1
+2
+6
+4
+5 
+</pre>
+
 ## Overriding Rules:
 
 **Override Function**
