@@ -14,6 +14,8 @@ List<Collection<Number>> list1 = List.of(col); // List of collection
 List<Number> list2 = List.copyOf(col); // List of numbers
 </pre>
 
+* This applies to `Collections.sort(movies);` as well
+
 * The `copyOf`, on the other hand, accepts only a Collection. It iterates through the passed Collection and adds all the elements of that Collection in the returned list/set.
 
 * `Arrays.asList' method will allow to replaceAll(unary operator) and sort functions. But an attempt to add/remove their elements will cause an java.lang.UnsupportedOperationException.
