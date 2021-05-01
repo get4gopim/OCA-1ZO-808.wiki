@@ -42,3 +42,9 @@ public enum TrafficLight {
     }
 }
 </pre>
+
+* Two different enum can't be compared using == operator. This causes compilation error.
+
+`TrafficLight.GREEN == Flags.TRUE`
+
+* Every enum extends from java.lang.Enum class and it contains clone method which is protected in Enum class so it cannot be accessed outside. It causes compilation error.
