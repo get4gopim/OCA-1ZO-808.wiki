@@ -23,3 +23,13 @@ List<Number> list2 = List.copyOf(col); // List of numbers
 
 ## java.util.Comparator<T> interface
 * int compare(T o1, T o2);
+
+## Collectors.groupingBy
+* Collectors.groupingBy expects all keys to be non-null.
+
+* IF the collection's object is not implemented comparable interface compareTo method, then if we try to sort the collection it will throw ClassCastException.
+<pre>
+List<Book> books = getBooksList();
+books.stream().sorted().forEach(b->System.out.println(b.getIsbn())); //1
+</pre>
+
