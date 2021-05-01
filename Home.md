@@ -14,6 +14,7 @@ public class N { // class cannot be private or protected modifiers
 </pre>
 
 * Order of execution
+* Static and instance blocks will execute on the order it is defined.
 <pre>
 class Base {
 
