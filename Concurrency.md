@@ -15,6 +15,7 @@
 
 ## ReadWriteLock
 
+![](https://github.com/get4gopim/OCA-1ZO-808/blob/main/wiki_readWriteLock.jpeg)
 
 * From a ReadWriteLock, you can get one read lock (by calling lock.readLock() ) and one write lock (by calling lock.writeLock() ). Even if you call these methods multiple times, the same lock is returned. 
 * A read lock can be locked by multiple threads simultaneously (by calling lock.readLock().lock() ), if the write lock is free. If the write lock is not free, a read lock cannot be locked. 
