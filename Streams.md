@@ -2,4 +2,49 @@
 
 * forEach, count, toArray, reduce, collect, findFirst, findAny, anyMatch, allMatch, sum, min, max, average etc. are considered as terminal operations.
 
+* anyMatch and nonMatch will take predicate as input to evaluate the stream elements.
+
 * Once the terminal operation is complete, all the elements of the stream are considered as used. Any attempt to use the stream again causes IllegalStateException.
+
+* findFirst - Returns an Optional describing the first element of this stream, or an empty Optional if the stream is empty. If the stream has no encounter order, then any element may be returned.
+
+* findAny - Returns an Optional describing some element of the stream, or an empty Optional if the stream is empty.
+
+   The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. 
+
+   This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use findFirst() instead.)
+
+* anyMatch - Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then false is returned and the predicate is not evaluated.
+
+* nonMatch - Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated.
+
+* allMatch - Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated.
+
+
+### count 
+
+##### API Note:
+
+* Returns the count of elements in this stream. 
+
+An implementation may choose to not execute the stream pipeline (either sequentially or in parallel) if it is capable of computing the count directly from the stream source. In such cases no source elements will be traversed and no intermediate operations will be evaluated. Behavioral parameters with side-effects, which are strongly discouraged except for harmless cases such as debugging, may be affected. For example, consider the following stream:
+ 
+     List<String> l = Arrays.asList("A", "B", "C", "D");
+     long count = l.stream().peek(System.out::println).count();
+ 
+The number of elements covered by the stream source, a List, is known and the intermediate operation, peek, does not inject into or remove elements from the stream (as may be the case for flatMap or filter operations). Thus the count is the size of the List and there is no need to execute the pipeline and, as a side-effect, print out the list elements.
+
+* map stream can be operated via entryKeySet() or values() set.
+
+## Peak
+* peek(Consumer) is an intermediate function.
+* Streams are lazily evaluated, which means for finite streams, if terminal operations such as: forEach, toArray, reduce, collect, sum, min, max, average etc. are not present, the given stream pipeline is not evaluated and hence peek() method doesn't do anything.
+
+## Collectors.toMap
+* Returns a Collector that accumulates elements into a Map whose keys and values are the result of applying the provided mapping functions to the input elements.
+* If the mapped keys contain duplicates (according to Object.equals(Object)), an IllegalStateException is thrown when the collection operation is performed. 
+* If the mapped keys might have duplicates, use toMap(Function, Function, BinaryOperator) instead.
+* There are no guarantees on the type, mutability, serializability, or thread-safety of the Map returned.
+
+var mapBooks = books.stream()
+                .collect(Collectors.toMap((b->b.getTitle()), b->b.getPrice()));
