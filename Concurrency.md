@@ -7,6 +7,9 @@
 * `Executors.newSingleThreadExecutor();` creates an Executor that uses a single worker thread. 
 When `es.shutdown();` is not invoked, the program won't be terminated.
 
+* The submit() can accept both Runnable and Callable tasks but execute() can only accept the Runnable task. 
+* The submit() method is declared in the ExecutorService interface while the execute() method is declared in the Executor interface.
+
 ### AtomicInteger
 
 * AtomicInteger overrides toString() method hence when ai is passed to println method, its value is printed.
