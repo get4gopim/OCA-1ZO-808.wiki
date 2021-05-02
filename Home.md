@@ -89,6 +89,23 @@ Subclass overrides the methods of superclass but it hides the variables of super
 **If the superclass method declares an exception**
 > If the superclass method declares an exception, subclass overridden method can declare <u>same, subclass exception or no exception<u> but cannot declare parent exception.
 
+### Try With Resources
+* whatever resource is specified in the try with resources block should be closed as soon as the try block ends (i.e. before the control goes to the catch or the finally block) irrespective of what happens in the try block.
+* Thus, close() method will be invoked on all resources specified in the try with resource block even through the try block encounters an exception. 
+* In this case, three resources have been specified - d1, d2, and d3 (d1 is not instantiated in the try with resource block, but that is ok) and so, the close() method will be invoked on d3, d2, and d1 (in that order).
+* Resources are closed in the reverse order of their declaration in the try clause (or creation, if they are created in the try clause).
+* Closeable extends AutoCloseable.
+* e.getSuppressed():  other than try wiht resources this will be empty only.
+
+### Exceptions
+* Catch clause for more specific exceptions (i.e. a SubClassException) should come before the catch clause for more general exceptions ( i.e. a SuperClassException). Failure to do so results in a compiler error as the more specific exception is unreachable.
+* Remember that most of the I/O operations (such as opening a stream on a file, reading or writing from/to a file) throw IOException and this code does not handle IOException.  FileNotFoundException is a subclass of IOException.
+
+
+
+
+
+
 #### Override Constructor
 
 If the base class constructor throws checked exception, then derived class constructor should capture the same or parent exception. Since the base constructor will be called implicitly.
