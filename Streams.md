@@ -55,3 +55,5 @@ var mapBooks = books.stream()
 * The returned Map always contains mappings for both false and true keys. There are no guarantees on the type, mutability, serializability, or thread-safety of the Map or List returned.
 
 `Map<Boolean, List<Integer>> map = IntStream.rangeClosed(10, 15).boxed().collect(Collectors.partitioningBy(x -> x % 2 == 0));`
+
+Result: `{false=[11, 13, 15], true=[10, 12, 14]}`
