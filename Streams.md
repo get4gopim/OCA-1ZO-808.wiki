@@ -57,3 +57,17 @@ var mapBooks = books.stream()
 `Map<Boolean, List<Integer>> map = IntStream.rangeClosed(10, 15).boxed().collect(Collectors.partitioningBy(x -> x % 2 == 0));`
 
 Result: `{false=[11, 13, 15], true=[10, 12, 14]}`
+
+## Functional Interfaces - only one method
+* Supplier - T get();
+* DoubleSupplier - getAsDouble(); - similarly BooleanSupplier, LongSupplier, IntSupplier follows
+
+* Consumer - void accept(T t);
+* BiConsumer - void accept(T t, U u);
+* DoubleConsumer - void accept(double value) - similarly LongConsumer, IntConsumer follows
+
+* Predicate - boolean test(T t);
+* BiPredicate - test(T t, U u);
+* DoublePredicate - boolean test(double value); - similarly LongPredicate, IntPredicate follows
+
+* UnaryOperator - identity(); - similarly Double, Int, LongUnaryOperator
