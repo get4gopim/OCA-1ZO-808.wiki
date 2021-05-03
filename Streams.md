@@ -1,3 +1,11 @@
+## Lambda
+<pre>
+int a; 
+String b; 
+Doer d = (a,  b)->b.substring(0, a); 
+</pre>
+* This will not compile because a and b are already defined. Remember that the parameter specification of a lambda expression does not create a new scope. The parameter names in the lambda expression exist in the same scope as the method or the block in which the lambda expression is created.
+
 ## Streams
 
 * forEach, count, toArray, reduce, collect, findFirst, findAny, anyMatch, allMatch, sum, min, max, average etc. are considered as terminal operations.
