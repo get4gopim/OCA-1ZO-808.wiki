@@ -48,3 +48,10 @@ The number of elements covered by the stream source, a List, is known and the in
 
 var mapBooks = books.stream()
                 .collect(Collectors.toMap((b->b.getTitle()), b->b.getPrice()));
+
+## Collectors.partitioningBy
+
+* Returns a Collector which partitions the input elements according to a Predicate, and organizes them into a Map<Boolean, List<T>>. 
+* The returned Map always contains mappings for both false and true keys. There are no guarantees on the type, mutability, serializability, or thread-safety of the Map or List returned.
+
+`Map<Boolean, List<Integer>> map = IntStream.rangeClosed(10, 15).boxed().collect(Collectors.partitioningBy(x -> x % 2 == 0));`
