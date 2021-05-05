@@ -1,6 +1,6 @@
 # Localization
 
-## DateFormat
+## DateTimeFormatter [package: java.time.format]
 
 * d	day-of-month
 * M/L	month-of-year
@@ -30,11 +30,13 @@ Output:
 
 * When not passed to the getInstance() method, the default Locale is used, which is same as the one set by the operating system. If you want to change it, (for example, if you want to generate French format on a US machine), you must create a new Locale("fr", "FR") object and use the following methods to get an appropriate NumberFormat or DateFormat instance -  
 
-NumberFormat: NumberFormat getInstance(Locale locale)  
+<pre>
+java.text.NumberFormat: NumberFormat getInstance(Locale locale)  
 
-DateFormat: DateFormat getDateInstance(int style, Locale locale)  
+java.text.DateFormat: DateFormat getDateInstance(int style, Locale locale)  
+</pre>
 
-Note that DateFormat does not have getInstance(Locale locale) method.
+Note that DateFormat does not have `getInstance(Locale locale)` method.
 
 <pre>
 DateTimeFormatter.ofPattern("dd/MM/yyyy HHH:mm:ss.SSS"); // here hour format (H) expressed 3 times (HHH) which is illegal.
@@ -42,7 +44,25 @@ DateTimeFormatter.ofPattern("dd/MM/yyyy HHH:mm:ss.SSS"); // here hour format (H)
 
 `Exception in thread "main" java.lang.IllegalArgumentException: Too many pattern letters: H`
 
+* Remember that parse() method of DateFormat and NumberFormat throws java.text.ParseException. So it must either be declared in the throws clause of the main() method or the call to parse() must be wrapped in a try/catch block.
+
+<pre>
+Locale fr = new Locale("fr", "FR");         
+NumberFormat formatter = NumberFormat.getInstance(fr);         
+String s = formatter.format(amount) ;         
+formatter = NumberFormat.getInstance();         
+Number amount2 = formatter.parse(s);   //  throws java.text.ParseException        
+System.out.println( amount + " " + amount2 );
+</pre>
+
 ### Locale
+
+* How to set default Locale:
+* The default locale for the current instance of the JVM can be changed using the following two static methods of the Locale class:  
+1. static void setDefault(Locale newLocale): Sets the default locale for this instance of the Java Virtual Machine.  
+1. static void setDefault(Locale.Category category, Locale newLocale): Sets the default locale for the specified Category for this instance of the Java Virtual Machine.
+* Locale.Category is an enum for locale categories with two values - DISPLAY and FORMAT.
+
 
 * There are no setCountry(...) and setLanguage(...) methods defined in Locale class.
 
