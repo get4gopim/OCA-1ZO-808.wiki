@@ -27,6 +27,7 @@ DateTimeFormatter.ofPattern("dd/MM/yyyy HHH:mm:ss.SSS"); // here hour format (H)
 
 `Exception in thread "main" java.lang.IllegalArgumentException: Too many pattern letters: H`
 
+### Locale
 
 * There are no setCountry(...) and setLanguage(...) methods defined in Locale class.
 
