@@ -2,13 +2,13 @@
 
 ## DateFormat
 
-d	day-of-month
-M/L	month-of-year
-y	year-of-era
-H	hour-of-day (0-23)
-m	minute-of-hour
-s	second-of-minute
-S	fraction-of-second
+* d	day-of-month
+* M/L	month-of-year
+* y	year-of-era
+* H	hour-of-day (0-23)
+* m	minute-of-hour
+* s	second-of-minute
+* S	fraction-of-second
 
 <pre>
 LocalDateTime ld = LocalDateTime.now();
