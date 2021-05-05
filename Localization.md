@@ -28,6 +28,14 @@ Output:
 
 * when date (d), hour (H), minute (m), second (s) format exceed its format it will throw:
 
+* When not passed to the getInstance() method, the default Locale is used, which is same as the one set by the operating system. If you want to change it, (for example, if you want to generate French format on a US machine), you must create a new Locale("fr", "FR") object and use the following methods to get an appropriate NumberFormat or DateFormat instance -  
+
+NumberFormat: NumberFormat getInstance(Locale locale)  
+
+DateFormat: DateFormat getDateInstance(int style, Locale locale)  
+
+Note that DateFormat does not have getInstance(Locale locale) method.
+
 <pre>
 DateTimeFormatter.ofPattern("dd/MM/yyyy HHH:mm:ss.SSS"); // here hour format (H) expressed 3 times (HHH) which is illegal.
 </pre>
