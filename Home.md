@@ -248,46 +248,5 @@ public class Test {
 * IntStream.range(int start, int end) => start is inclusive and end is exclusive and incremental step is 1. So, stream consists of value from 1 to 9 and these values are printed by forEach method.
 
 
-## Localization / Resource Bundle
-* There are no setCountry(...) and setLanguage(...) methods defined in Locale class.
 
-* Locale class has 3 public overloaded constructors:
-<pre>
-Locale(String language)
-
-Locale(String language, String country)
-
-Locale(String language, String country, String variant)
-</pre>
-Passing blank string is OK and Locale objects are successfully created.
-
-Locale loc = new Locale ("", "", ""); // OK
-
-* Format of resource bundle properties file is:
-<pre>
-key1=value1
-key2=value2
-</pre>
-> * There must be a newline between 2 pairs of key and value. Colon(:) and Semicolon(;) are not used as separators.
-> * Even if value has space in between, double quotes are not used.
-
-* ListResourceBundle has one abstract method: `abstract protected Object[][] getContents();`.
-All the concrete sub classes of ListResourceBundle must override this method.
-
-* As all the resource bundles have same key(s), the search order for matching resource bundle is:
-<pre>
-
-1. com.udayankhattry.ocp.MyResourceBundle_en_US [1st: Complete, en_US]. 
-
-2. com.udayankhattry.ocp.MyResourceBundle_en [2nd: Only language, en]. 
-
-3. com.udayankhattry.ocp.MyResourceBundle_fr_IT [3rd: Complete Default Locale, fr_IT]. 
-
-4. com.udayankhattry.ocp.MyResourceBundle_fr [4th: Language of Default Locale, fr]. 
-
-5. com.udayankhattry.ocp.MyResourceBundle [5th: ResourceBundle's name without language or country].
-
-If search reaches the 5th step and no matching resource bundle is found, then MissingResourceException is thrown at runtime.
-
-</pre>
 
