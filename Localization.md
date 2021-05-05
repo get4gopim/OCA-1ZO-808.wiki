@@ -20,10 +20,12 @@ Output: 05/12/2021 09:07:37.906
 </pre>
 
 * when date (d), hour (H), minute (m), second (s) format exceed its format it will throw:
+
 <pre>
 DateTimeFormatter.ofPattern("dd/MM/yyyy HHH:mm:ss.SSS"); // here hour format (H) expressed 3 times (HHH) which is illegal.
 </pre>
-`Exception in thread "main" java.lang.IllegalArgumentException: Too many pattern letters: H'
+
+`Exception in thread "main" java.lang.IllegalArgumentException: Too many pattern letters: H`
 
 
 * There are no setCountry(...) and setLanguage(...) methods defined in Locale class.
