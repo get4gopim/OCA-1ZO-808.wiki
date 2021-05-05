@@ -11,12 +11,19 @@
 * S	fraction-of-second
 
 <pre>
-LocalDateTime ld = LocalDateTime.now();
-DateTimeFormatter df = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
-System.out.println(df.format(ld));
+        Locale loc = new Locale("ta", "IN");
 
+        LocalDateTime ld = LocalDateTime.now();
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm:ss.SSS", loc);
+        System.out.println(dtf.format(ld));
 
-Output: 05/12/2021 09:07:37.906
+        Date dt = new Date();
+        DateFormat df = DateFormat.getDateInstance(DateFormat.FULL, loc);
+        System.out.println(df.format(dt));
+
+Output: 
+05 மே 2021 09:25:00.377
+புதன், 5 மே, 2021
 </pre>
 
 * when date (d), hour (H), minute (m), second (s) format exceed its format it will throw:
