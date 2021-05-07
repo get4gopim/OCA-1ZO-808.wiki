@@ -14,13 +14,38 @@
 
 * Constructs a relative path between this path and a given path.
 * Relativization is the inverse of resolution. This method attempts to construct a relative path that when resolved against this path, yields a path that locates the same file as the given path. 
-* For example, on UNIX, if this path is "/a/b" and the given path is "/a/b/c/d" then the resulting relative path would be "c/d". Where this path and the given path do not have a root component, then a relative path can be constructed. 
-* A relative path cannot be constructed if only one of the paths have a root component. Where both paths have a root component then it is implementation dependent if a relative path can be constructed. If this path and the given path are equal then an empty path is returned.
+* For example, on UNIX, if this path is "/a/b" and the given path is "/a/b/c/d" then the resulting relative path would be "c/d". 
+* Where this path and the given path do not have a root component, then a relative path can be constructed. 
+<pre>
+Path p1 = Paths.get("a/b/c");
+Path p2 = Paths.get("a");
+System.out.println(p1.relativize(p2)); // Output: ../..
+</pre>
+* A relative path cannot be constructed if only one of the paths have a root component. 
+<pre>
+Path p1 = Paths.get("/a/b/c");
+Path p2 = Paths.get("a");
+System.out.println(p1.relativize(p2)); // Exception in thread "main" java.lang.IllegalArgumentException: 'other' is different type of Path
+</pre>
+* Where both paths have a root component then it is implementation dependent if a relative path can be constructed.
+<pre>
+Path p1 = Paths.get("/a/b/c");
+Path p2 = Paths.get("/a");
+System.out.println(p1.relativize(p2)); // Output: ../..
+</pre>
+* If this path and the given path are equal then an empty path is returned.
+<pre>
+Path p1 = Paths.get("/a/b/c");
+Path p2 = Paths.get("/a/b/c");
+System.out.println(p1.relativize(p2)); // Output: empty
+</pre>
 
 For any two normalized paths p and q, where q does not have a root component,
+`p.relativize(p.resolve(q)).equals(q)`
+When symbolic links are supported, then whether the resulting path, when resolved against this path, yields a path that can be used to locate the same file as other is implementation dependent. 
 
-p.relativize(p.resolve(q)).equals(q)
-When symbolic links are supported, then whether the resulting path, when resolved against this path, yields a path that can be used to locate the same file as other is implementation dependent. For example, if this path is "/a/b" and the given path is "/a/x" then the resulting relative path may be "../x". If "b" is a symbolic link then is implementation dependent if "a/b/../x" would locate the same file as "/a/x".
+* For example, if this path is "/a/b" and the given path is "/a/x" then the resulting relative path may be "../x". 
+* If "b" is a symbolic link then is implementation dependent if "a/b/../x" would locate the same file as "/a/x".
 
 `relativize: How to traverse from path1 to path2`
 
@@ -54,11 +79,27 @@ Path p1 = Paths.get("/a/b/c/d");
 System.out.println(p1.getName(2)); // Output: c
 </pre>
 
+# Files
 
-## Read All Lines
+## Read All Lines (Files.*)
 
 * static Stream<String> lines(Path path) throws IOException
 * static List<String> readAllLines(Path path) throws IOException
+
+<pre>
+Stream<String> lines = Files.lines(Paths.get("test.txt")); 
+lines.forEach(System.out::println);
+
+Stream<String> lines = Files.lines(Paths.get("test.txt"), Charset.defaultCharset()); 
+lines.forEach(s -> System.out.println(s));
+</pre>
+
+## Move
+* Files.move(p1, p2, copyOptions)
+
+## new DataInputStream(new FileInputStream("c:\\temp\\data.bin"));
+
+## new DataOutputStream(new FileOutputStream("c:\\temp\\data.bin"));
 
 ## BufferReader
 * BufferedReader(Reader in)
@@ -66,6 +107,17 @@ System.out.println(p1.getName(2)); // Output: c
 * FileReader(String fileName)
 * FileReader(File file)
 
+## InputStreamReader
+
+### long skip(long n)
+* Skips characters. This method will block until some characters are available, an I/O error occurs, or the end of the stream is reached.
+
+### boolean ready()
+* Tells whether this stream is ready to be read. An InputStreamReader is ready if its input buffer is not empty, or if bytes are available to be read from the underlying byte stream.
+
+## RandomAccessFile
+
+* Construtor options - r - read only, rw - read write, rws - modify content with metadata, rwd - modify content
 
 ## Serialization
 * transient - do not store info in file during serialization
