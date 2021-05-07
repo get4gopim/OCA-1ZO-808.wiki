@@ -2,8 +2,24 @@
 ### Path resolveSibling(Path other) | Path resolveSibling(String other)
 
 * Resolves the given path against this path's parent path. This is useful where a file name needs to be replaced with another file name. 
+<pre>
+Path p1 = Paths.get("home/get4gopi/customer.dat");
+System.out.println(p1.resolveSibling("clients.dat")); // Output: home/get4gopi/clients.dat
+</pre>
+
 * For example, suppose that the name separator is "/" and a path represents "dir1/dir2/foo", then invoking this method with the Path "bar" will result in the Path "dir1/dir2/bar". 
-* If this path does not have a parent path, or other is absolute, then this method returns other. If other is an empty path then this method returns this path's parent, or where this path doesn't have a parent, the empty path.
+
+* If this path does not have a parent path, or other is absolute, then this method returns other. 
+<pre>
+Path p1 = Paths.get("home/get4gopi/customer.dat");
+System.out.println(p1.resolveSibling("/clients.dat")); // Output: /clients.dat
+</pre>
+
+* If other is an empty path then this method returns this path's parent, or where this path doesn't have a parent, the empty path.
+<pre>
+Path p1 = Paths.get("home/get4gopi/customer.dat");
+System.out.println(p1.resolveSibling("")); // Output: /home/get4gopi
+</pre>
 
 ### Path resolve(Path other) | Path resolve(String other) 
 
@@ -55,6 +71,25 @@ Path p2 = Paths.get("/a");
 System.out.println(p1.relativize(p2)); // Output: ..
 System.out.println(p2.relativize(p1)); // Output: b
 </pre>
+
+###  Path normalize()
+* Returns a path that is this path with redundant name elements eliminated.
+* The precise definition of this method is implementation dependent but in general it derives from this path, a path that does not contain redundant name elements. 
+* In many file systems, the "." and ".." are special names used to indicate the current directory and parent directory. In such file systems all occurrences of "." are considered redundant. 
+* If a ".." is preceded by a non-".." name then both names are considered redundant (the process to identify such names is repeated until it is no longer applicable).
+* This method does not access the file system; the path may not locate a file that exists. Eliminating ".." and a preceding name from a path may result in the path that locates a different file than the original path. This can arise when the preceding name is a symbolic link.
+
+<pre>
+Path p1 = Paths.get("/a/b/c/./d/../readme.txt");
+System.out.println(p1.normalize()); // Output: /a/b/c/readme.txt
+</pre>
+
+## Files.newDirectoryStream 
+
+`static java.nio.file.DirectoryStream<java.nio.file.Path> newDirectoryStream(@NotNull java.nio.file.Path dir, @NotNull String glob)
+throws java.io.IOException`
+* Opens a directory, returning a DirectoryStream to iterate over the entries in the directory. 
+* The elements returned by the directory stream's iterator are of type Path, each one representing an entry in the directory. 
 
 ### Path.subpath(beginIndex, endIndex) 
 * Returns a relative Path that is a subsequence of the name elements of this path.
