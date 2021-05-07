@@ -17,3 +17,14 @@ For any two normalized paths p and q, where q does not have a root component,
 p.relativize(p.resolve(q)).equals(q)
 When symbolic links are supported, then whether the resulting path, when resolved against this path, yields a path that can be used to locate the same file as other is implementation dependent. For example, if this path is "/a/b" and the given path is "/a/x" then the resulting relative path may be "../x". If "b" is a symbolic link then is implementation dependent if "a/b/../x" would locate the same file as "/a/x".
 
+## Read All Lines
+
+* static Stream<String> lines(Path path) throws IOException
+* static List<String> readAllLines(Path path) throws IOException
+
+## BufferReader
+* BufferedReader(Reader in)
+* BufferedReader(Reader in, int sz)
+* FileReader(String fileName)
+* FileReader(File file)
+
