@@ -1,21 +1,59 @@
 # I/O
 ### Path resolveSibling(Path other) | Path resolveSibling(String other)
 
-* Resolves the given path against this path's parent path. This is useful where a file name needs to be replaced with another file name. For example, suppose that the name separator is "/" and a path represents "dir1/dir2/foo", then invoking this method with the Path "bar" will result in the Path "dir1/dir2/bar". If this path does not have a parent path, or other is absolute, then this method returns other. If other is an empty path then this method returns this path's parent, or where this path doesn't have a parent, the empty path.
+* Resolves the given path against this path's parent path. This is useful where a file name needs to be replaced with another file name. 
+* For example, suppose that the name separator is "/" and a path represents "dir1/dir2/foo", then invoking this method with the Path "bar" will result in the Path "dir1/dir2/bar". 
+* If this path does not have a parent path, or other is absolute, then this method returns other. If other is an empty path then this method returns this path's parent, or where this path doesn't have a parent, the empty path.
 
 ### Path resolve(Path other) | Path resolve(String other) 
 
-* Converts a given path string to a Path and resolves it against this Path in exactly the manner specified by the resolve method. For example, suppose that the name separator is "/" and a path represents "foo/bar", then invoking this method with the path string "gus" will result in the Path "foo/bar/gus".
+* Converts a given path string to a Path and resolves it against this Path in exactly the manner specified by the resolve method. 
+* For example, suppose that the name separator is "/" and a path represents "foo/bar", then invoking this method with the path string "gus" will result in the Path "foo/bar/gus".
 
 ### Path relativize(Path other)
 
 * Constructs a relative path between this path and a given path.
-Relativization is the inverse of resolution. This method attempts to construct a relative path that when resolved against this path, yields a path that locates the same file as the given path. For example, on UNIX, if this path is "/a/b" and the given path is "/a/b/c/d" then the resulting relative path would be "c/d". Where this path and the given path do not have a root component, then a relative path can be constructed. A relative path cannot be constructed if only one of the paths have a root component. Where both paths have a root component then it is implementation dependent if a relative path can be constructed. If this path and the given path are equal then an empty path is returned.
+* Relativization is the inverse of resolution. This method attempts to construct a relative path that when resolved against this path, yields a path that locates the same file as the given path. 
+* For example, on UNIX, if this path is "/a/b" and the given path is "/a/b/c/d" then the resulting relative path would be "c/d". Where this path and the given path do not have a root component, then a relative path can be constructed. 
+* A relative path cannot be constructed if only one of the paths have a root component. Where both paths have a root component then it is implementation dependent if a relative path can be constructed. If this path and the given path are equal then an empty path is returned.
 
 For any two normalized paths p and q, where q does not have a root component,
 
 p.relativize(p.resolve(q)).equals(q)
 When symbolic links are supported, then whether the resulting path, when resolved against this path, yields a path that can be used to locate the same file as other is implementation dependent. For example, if this path is "/a/b" and the given path is "/a/x" then the resulting relative path may be "../x". If "b" is a symbolic link then is implementation dependent if "a/b/../x" would locate the same file as "/a/x".
+
+`relativize: How to traverse from path1 to path2`
+
+<pre>
+Path p1 = Paths.get("/a/b");
+Path p2 = Paths.get("/a");
+System.out.println(p1.relativize(p2)); // Output: ..
+System.out.println(p2.relativize(p1)); // Output: b
+</pre>
+
+### Path.subpath(beginIndex, endIndex) 
+* Returns a relative Path that is a subsequence of the name elements of this path.
+* The beginIndex and endIndex parameters specify the subsequence of name elements. 
+* The name that is closest to the root in the directory hierarchy has index 0. The name that is farthest from the root has index count-1. 
+* The returned Path object has the name elements that begin at beginIndex and extend to the element at index endIndex-1.
+* beginIndex – the index of the first element, inclusive 
+* endIndex – the index of the last element, exclusive
+
+<pre>
+Path p1 = Paths.get("/home/get4gopi/1z0-819-1.ets");
+System.out.println( p1.subpath(1,2).toString() );   // Output: get4gopi
+</pre>
+
+### Path getName(int index)
+* Returns a name element of this path as a Path object.
+* The index parameter is the index of the name element to return. The element that is closest to the root in the directory hierarchy has index 0. 
+* The element that is farthest from the root has index count-1.
+
+<pre>
+Path p1 = Paths.get("/a/b/c/d");
+System.out.println(p1.getName(2)); // Output: c
+</pre>
+
 
 ## Read All Lines
 
@@ -28,3 +66,8 @@ When symbolic links are supported, then whether the resulting path, when resolve
 * FileReader(String fileName)
 * FileReader(File file)
 
+
+## Serialization
+* transient - do not store info in file during serialization
+* static variables - can be stored & retrieved as it is
+* if the class doesn't implements serializable (marker interface) then it will throw runtime exception.
