@@ -1,5 +1,9 @@
 # Collections
 
+## Arrays.sort
+* Arrays.sort - will take only arrays not List.   `<T> Arrays.sort ( T[] a, Comparator<? super T> c )`
+* and Collections.sort will take only List.       `<T> Collections.sort ( List<T> list, Comparator<? super T> c) `
+
 ## List Methods
 
 * `of` method Provides a convenient way to create unmodifiable lists/sets.
