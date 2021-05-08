@@ -4,6 +4,17 @@
 * Arrays.sort - will take only arrays not List.   `<T> Arrays.sort ( T[] a, Comparator<? super T> c )`
 * and Collections.sort will take only List.       `<T> Collections.sort ( List<T> list, Comparator<? super T> c) `
 
+* If the second parameter to sort(List<T> list,  **Comparator**<? super T> c) is null, the elements' **natural ordering is used** for comparing them. (There is no NullPointerException.)  
+* Natural ordering means that the sort method will make use of java.lang.Comparable interface and will call compareTo method on the objects stored in the collection.
+* The second parameter (in sort method) is null, every object in the collection must be of a class that implements Comparable interface (which is true in this case), and further, all objects in the collection should be comparable with each other i.e. the implementation of the compareTo method of each class should be able to compare objects of that class with objects of other classes present in the collection. * The implementation of compareTo methods of String, Integer, and Double classes are not compatible with each other and they throw ClassCastException when an object of one class is compared with an object of another class.
+
+<pre>
+Object[] sa = {100, 100.0, "100"};
+Arrays.sort(sa, null); // unrelated object sort will cause classCastException
+//Collections.sort(Arrays.asList(sa), null);
+System.out.println(sa[0] + " " + sa[1] + " " + sa[2]); // classCastException
+</pre>
+
 ## List Methods
 
 * `of` method Provides a convenient way to create unmodifiable lists/sets.
