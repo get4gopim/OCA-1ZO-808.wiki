@@ -3,6 +3,18 @@
 ## Operator Precendence
 ![Operator Precendence](https://qphs.fs.quoracdn.net/main-qimg-0755200da1dbafd34d3b0909ec3a2369-c)
 
+## float
+* variable assignment for float may not require 'f' at the end if the value is absolute.
+<pre>
+float f1 = 10;
+float f2 = 10.0; // not allowed it is considered as double if we don't have 'f' at the end.
+float f3 = -123;
+        
+double d1 = 10;
+double d2 = 10.0;
+double d3 = -123;
+</pre>
+
 ## Constructor
 * When a programmer does not define ANY constructor, the compiler inserts one automatically, the **access modifier** of which is same as that of the class.
 
