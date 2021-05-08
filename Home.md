@@ -62,6 +62,14 @@ Ans:
 5 
 </pre>
 
+## Char
+* default char assignment on instance variable would be empty space. When you convert this char variable to int it will be displayed as 0.
+<pre>
+char c1; // assume c1 is instance variable without any declaration. default empty space.
+
+System.out.println((int) new Test().c1); // print this c1 and convert to int will be 0.
+</pre>
+
 ## Overriding Rules:
 
 **Override Function**
@@ -90,6 +98,7 @@ Subclass overrides the methods of superclass but it hides the variables of super
 > If the superclass method declares an exception, subclass overridden method can declare <u>same, subclass exception or no exception<u> but cannot declare parent exception.
 
 ### Try With Resources
+* The auto-closeable variables defined in the try-with-resources statement are implicitly final. Thus, they cannot be reassigned.
 * whatever resource is specified in the try with resources block should be closed as soon as the try block ends (i.e. before the control goes to the catch or the finally block) irrespective of what happens in the try block.
 * Thus, close() method will be invoked on all resources specified in the try with resource block even through the try block encounters an exception. 
 * In this case, three resources have been specified - d1, d2, and d3 (d1 is not instantiated in the try with resource block, but that is ok) and so, the close() method will be invoked on d3, d2, and d1 (in that order).
@@ -100,10 +109,6 @@ Subclass overrides the methods of superclass but it hides the variables of super
 ### Exceptions
 * Catch clause for more specific exceptions (i.e. a SubClassException) should come before the catch clause for more general exceptions ( i.e. a SuperClassException). Failure to do so results in a compiler error as the more specific exception is unreachable.
 * Remember that most of the I/O operations (such as opening a stream on a file, reading or writing from/to a file) throw IOException and this code does not handle IOException.  FileNotFoundException is a subclass of IOException.
-
-
-
-
 
 
 #### Override Constructor
@@ -119,7 +124,28 @@ catch(SQLException | IOException ex) { }
 </pre>
 
 ## this
-this keyword can be used to refer static variables as well.
+* this keyword can be used to refer static variables only in non-static methods.
+* this keyword can't be used inside static methods.
+<pre>
+public class Test {
+
+    static int si = 10;
+
+    public static void main(String args[]) {
+        new TestClass();
+        System.out.println(this.si); // not allowed
+    }
+
+    public Test() {
+        System.out.println(this);
+        System.out.println(this.si); // allowed
+    }
+
+    public String toString() {
+        return "" + this.si; // allowed
+    }
+}
+</pre>
 
 ## static
 > For invoking static fields, object is not needed, therefore even if interface reference refers to null, accessing its variables via null reference  doesn't throw NullPoionterException. This applies to both interface and super class.
