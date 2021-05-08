@@ -167,6 +167,7 @@ public static void main(String[] args) {
 * The static method of subclass cannot hide the instance method of superclass. (Instance method cannot override static methods).
 * Super class static method can be invoked using its references (even null reference will work). Since static methods cannot be overridden, so actual CLASS containing static method will be invoked.
 * Interface Static method may be invoked on containing interface class only, it cannot be invoked using it references.
+* Top level class can't be declared as static. But inner class can be declared.
 
 <pre>
 class M {
