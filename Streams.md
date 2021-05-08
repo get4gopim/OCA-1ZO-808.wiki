@@ -9,8 +9,9 @@ Doer d = (a,  b)->b.substring(0, a);
 ## Streams
 
 * forEach, count, toArray, reduce, collect, findFirst, findAny, anyMatch, allMatch, sum, min, max, average etc. are considered as terminal operations.
+* allMatch, noneMatch, anyMatch, findFirst, and findAny are short-circuiting terminal operations. This means, the given predicate will not be executed for each element of the stream if the result can be determined by testing an element in the beginning itself.
 
-* anyMatch and nonMatch will take predicate as input to evaluate the stream elements.
+* allMatch, anyMatch and nonMatch will take predicate as input to evaluate the stream elements.
 
 * Once the terminal operation is complete, all the elements of the stream are considered as used. Any attempt to use the stream again causes IllegalStateException.
 
@@ -22,11 +23,11 @@ Doer d = (a,  b)->b.substring(0, a);
 
    This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use findFirst() instead.)
 
-* anyMatch - Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then false is returned and the predicate is not evaluated.
+* anyMatch - Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. **If the stream is empty then false** is returned and the predicate is not evaluated.
 
-* nonMatch - Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated.
+* nonMatch - Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. **If the stream is empty then true** is returned and the predicate is not evaluated.
 
-* allMatch - Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated.
+* allMatch - Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. **If the stream is empty then true** is returned and the predicate is not evaluated.
 
 
 ### count 
