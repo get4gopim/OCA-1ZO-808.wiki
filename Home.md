@@ -248,9 +248,13 @@ interface X2 extends X1 {
 ## StringBuilder
 * StringBuilder class doesn't override equals(Object) method. So Object version is invoked, when `sb.equals` called.
 * To set the initial capacity:
-`StringBuilder sb = new StringBuilder(100);`
-`StringBuilder sb = new StringBuilder(); 
- sb.ensureCapacity(100);`
+
+<pre>
+StringBuilder sb = new StringBuilder(100); // option 1
+
+StringBuilder sb = new StringBuilder(); 
+sb.ensureCapacity(100); // option 2
+<pre>
 
 
 
