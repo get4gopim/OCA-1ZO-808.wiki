@@ -1,5 +1,19 @@
 # Collections
 
+# Map.merge
+* key – key with which the resulting value is to be associated
+* value – the non-null value to be merged with the existing value associated with the key or, if no existing value or a null value is associated with the key, to be associated with the key
+* remappingFunction – the remapping function to recompute a value if present.
+
+<pre>
+        Map<String, Integer> map1 = new HashMap<>();
+        map1.put("a", 1);
+        map1.put("b", 1);
+        map1.merge("b", 1, (i1, i2) -> i1 + i2);
+        map1.merge("c", 3, (i1, i2) -> i1 + i2);
+        System.out.println(map1); // Output: {a=1, b=2, c=3}
+</pre>
+
 ## Arrays.sort
 * Arrays.sort - will take only arrays not List.   `<T> Arrays.sort ( T[] a, Comparator<? super T> c )`
 * and Collections.sort will take only List.       `<T> Collections.sort ( List<T> list, Comparator<? super T> c) `
