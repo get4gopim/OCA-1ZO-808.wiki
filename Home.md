@@ -127,6 +127,18 @@ Subclass overrides the methods of superclass but it hides the variables of super
 
 ### Try With Resources
 * The auto-closeable variables defined in the try-with-resources statement are implicitly final. Thus, they cannot be reassigned.
+
+* The type of the resource must be specified in the try itself. Since Java 9 - it now allows you to use a variable declared before the try statement in the try-with-resource block as long as it is final or effectively final.
+
+<pre>
+Statement stmt = null; 
+Connection c = DriverManager.getConnection("jdbc:derby://localhost:1527/sample", "app", "app"); 
+try(stmt = c.createStatement();) { // It will not compile, it should be either :  try(Statement stmt = c.createStatement())
+                                   // Statement stmt = c.createStatement();    try(stmt) { ... }
+      
+}
+</pre>
+
 * whatever resource is specified in the try with resources block should be closed as soon as the try block ends (i.e. before the control goes to the catch or the finally block) irrespective of what happens in the try block.
 * Thus, close() method will be invoked on all resources specified in the try with resource block even through the try block encounters an exception. 
 * In this case, three resources have been specified - d1, d2, and d3 (d1 is not instantiated in the try with resource block, but that is ok) and so, the close() method will be invoked on d3, d2, and d1 (in that order).
