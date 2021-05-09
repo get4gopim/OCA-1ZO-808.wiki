@@ -32,6 +32,7 @@ System.out.println(sa[0] + " " + sa[1] + " " + sa[2]); // classCastException
 ## List Methods
 
 * `of` method Provides a convenient way to create unmodifiable lists/sets.
+* The `of` and `copyOf` methods **do not support null elements**. Thus, a **NullPointerException will be thrown**.
 *  Thus, an attempt to add/remove/sort their elements will cause an java.lang.UnsupportedOperationException to be thrown at runtime.
 * The of methods accept either an array or multiple individual parameters. If you pass it a collection, it will be treated as a regular object i.e. it will return a list/set containing the same collection object instead of returning a list/set containing the objects that the passed collection contains.
 
