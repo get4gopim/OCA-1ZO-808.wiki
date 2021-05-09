@@ -3,7 +3,7 @@
 # Map.merge
 * key – key with which the resulting value is to be associated
 * value – the non-null value to be merged with the existing value associated with the key or, if no existing value or a null value is associated with the key, to be associated with the key
-* remappingFunction – the remapping function to recompute a value if present.
+* remappingFunction – the remapping function to recompute a value if present. (BiFunction)
 
 <pre>
         Map<String, Integer> map1 = new HashMap<>();
