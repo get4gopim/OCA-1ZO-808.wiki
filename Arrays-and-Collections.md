@@ -1,6 +1,28 @@
 # Collections
 
-# Map.merge
+## toArray
+<pre>
+var values = new ArrayList<String>();
+String[] sa = values.toArray();
+</pre>
+
+* values.toArray(); will return an Object[]. 
+* You cannot assign it to sa, which is of type String[], without a cast.  
+* List has two toArray methods.  
+1. Object[] toArray()     : Returns an array containing all of the elements in this list in proper sequence (from first to last element).  
+2. <T> T[] toArray(T[] a) : Returns an array containing all of the elements in this list in proper sequence (from first to last element); the runtime type of the returned array is that of the specified array. 
+* If the list fits in the specified array, it is returned therein. Otherwise, a new array is allocated with the runtime type of the specified array and the size of this list  Thus, the argument to this method can be an array with length 0 (but not null) 
+
+<pre>
+String[] sa = values.toArray(new String[0]); //valid, sa will be assigned a new array of Strings containing all the elements of the array pointed to by values. 
+</pre>
+
+<pre>
+String[] temp = null; 
+String[] sa = values.toArray(temp); //will compile but will throw NullPointerException
+</pre>
+
+## Map.merge
 * key – key with which the resulting value is to be associated
 * value – the non-null value to be merged with the existing value associated with the key or, if no existing value or a null value is associated with the key, to be associated with the key
 * remappingFunction – the remapping function to recompute a value if present. (BiFunction)
