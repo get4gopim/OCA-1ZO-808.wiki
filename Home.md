@@ -5,6 +5,8 @@
 
 ## float
 * variable assignment for float may not require 'f' at the end if the value is absolute.
+* capital letter 'F' also allowed at the end.
+
 <pre>
 float f1 = 10;
 float f2 = 10.0; // not allowed it is considered as double if we don't have 'f' at the end.
@@ -13,6 +15,15 @@ float f3 = -123;
 double d1 = 10;
 double d2 = 10.0;
 double d3 = -123;
+</pre>
+
+* We can compare float with (short, byte, char, int). it becomes float during comparsion.
+<pre>
+int i = 10; // short, byte, char will give the same result when compared with float (i == f). ie., 10.0
+float f = 10.0f;
+
+if (i == f) System.out.println(true); // true since i converted to 10.0
+else System.out.println(false); // false only if variable f = 10.5f then conversion 10.0 == 10.5 becomes false
 </pre>
 
 ## Constructor
