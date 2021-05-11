@@ -82,7 +82,9 @@ public class Test {
     
 }
 </pre>
-* When params is defined as a String[] (array). So, you can either use a single string such as used in this option or a String array such as `params={"index"}` or `params={"index1", "whatever"}` or even `params={}`.  Value and depth elements have default values so, the value for these elements can be omitted.
+* When params is defined as a String[] (array). So, you can either use a single string such as used in this option or a String array such as `params="index"` or `params={"index1", "whatever"}` or even `params={}`.  Value and depth elements have default values so, the value for these elements can be omitted.
+* When you assign multiple values to array it must be surrounded with parenthesis {"", ""}
+
 <pre>
 @DebugInfo(date = "2019", params = "index")
 
