@@ -22,7 +22,7 @@ interface Printable {
     void print(String msg);
 }
 
-@Rating(44) // attribute value cannot be assigned as null
+@Rating(44) 
 public class Test {
     public static void main(String[] args) {
         var arr = Test.class.getAnnotationsByType(Rating.class);
@@ -70,6 +70,7 @@ Output: 44
 * When @Target annotation is not specified in the definition, it will be assumed that this annotation is applicable to all places where annotations can be used.
 * You cannot omit the name of any element, if you are specifying values for more than one element. So, you must write value="value" instead of just "value".
 * At the same time, when annotation contains only one element that is named as `value` then you con omit the name when it is used.
+* Attribute value **cannot be assigned as null**. This applies to both default and normal names.
 <pre>
 @Retention(RetentionPolicy.CLASS)
 public @interface Rating {
