@@ -13,7 +13,7 @@ To create an annotation, use "@interface"
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.CLASS)
 public @interface Rating {
-    String name() default "Udayan";
+    String name() default "Udayan"; // should not use = operator to define default value. default = "Udayan" is wrong.
     int value() default 40;
 }
 
