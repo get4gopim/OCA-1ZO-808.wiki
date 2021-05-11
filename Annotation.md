@@ -22,7 +22,7 @@ interface Printable {
     void print(String msg);
 }
 
-@Rating(44)
+@Rating(44) // attribute value cannot be assigned as null
 public class Test {
     public static void main(String[] args) {
         var arr = Test.class.getAnnotationsByType(Rating.class);
