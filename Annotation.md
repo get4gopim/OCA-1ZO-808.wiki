@@ -215,4 +215,23 @@ public void display() {
 public void display() {
 
 }
+
+@Meal(id=1, name="fries") 
+@Meal(name="fries")
+public void display() {
+
+}
+
+@Meal(name="fries")
+@Meals(value={@Meal(name="sandwich"), @Meal(name="fries") }, course="starter") // when you combine both container and normal annotation, you can have this combination only once. You can't define another @Meal in this combination, it will cause compilation error.
+public void display() {
+
+}
+
+@Meal(name="fries")
+@Meal(name="fries")
+@Meals(value={@Meal(name="sandwich"), @Meal(name="fries") }, course="starter") // Not Allowed since two @Meal found with @Meals it should be one @Meal with @Meals
+public void display() {
+
+}
 </pre>
