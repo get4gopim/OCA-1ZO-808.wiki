@@ -23,16 +23,17 @@ public class Test {
 
     }
 
-    public void do1(List<? super Parent> dataList) { // consumer - stuffing items - accepts either Parent or Child
+    public void do1(List &lt;? super Parent> dataList) { // consumer - stuffing items - accepts either Parent or Child
+        // dataList.add(new GrandParent()); // not allowed
         dataList.add(new Parent());
         dataList.add(new Child());
     }
 
-    public void do2(List<? extends Parent> dataList) { // producer - pulling items - accepts either Parent or GrandParent.
-
+    public void do2(List &lt;? extends Parent> dataList) { // producer - pulling items - accepts either Parent or GrandParent.
+        
         Parent p = dataList.get(0);
         GrandParent g = dataList.get(0);
-        //Child c = dataList.get(0);
+        // Child c = dataList.get(0); // not allowed
     }
 }
 </pre>
