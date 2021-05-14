@@ -1,5 +1,42 @@
 # Collections
 
+## Generics: extends vs super
+
+* PECS - **P**roducer **e**xtends, **C**onsumer **s**uper
+* If you are only pulling items from a generic collection, it is a producer and you should use extends;
+* If you are only stuffing items in, it is a consumer and you should use super. 
+* If you do both with the same collection, you shouldn’t use either extends or super.
+
+<pre>
+class GrandParent {
+}
+
+class Parent extends GrandParent {
+}
+
+class Child extends Parent {
+}
+
+public class Test {
+
+    public static void main(String[] args) {
+
+    }
+
+    public void do1(List<? super Parent> dataList) { // consumer - stuffing items - accepts either Parent or Child
+        dataList.add(new Parent());
+        dataList.add(new Child());
+    }
+
+    public void do2(List<? extends Parent> dataList) { // producer - pulling items - accepts either Parent or GrandParent.
+
+        Parent p = dataList.get(0);
+        GrandParent g = dataList.get(0);
+        //Child c = dataList.get(0);
+    }
+}
+</pre>
+
 ## toArray
 <pre>
 var values = new ArrayList<String>();
