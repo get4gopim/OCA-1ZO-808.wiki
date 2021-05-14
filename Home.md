@@ -255,9 +255,9 @@ It can't be overridden. It can't be invoked by its subclass.
 [public final] static variables defined in interface can be accessed from its sub class.
 
 ## interface - default methods
-It can be overridden.
 
-An interface in java can override the default method of super type with abstract modifier.
+* It can be overridden.
+* An interface in java can override the default method of super type with abstract modifier.
 
 <pre>
 interface X1 {
@@ -268,6 +268,79 @@ interface X1 {
 
 interface X2 extends X1 {
     void print();
+}
+</pre>
+
+* Rule 1: When a class implements several interfaces that define the same default methods, we must explicitly provide an implementation for the methods.
+
+<pre>
+interface Alarm {
+    default String turnAlarmOn() {
+        return "Turning the alarm on.";
+    }
+    
+    default String turnAlarmOff() {
+        return "Turning the alarm off.";
+    }
+}
+interface Vehicle {
+    default String turnAlarmOn() {
+        return "Turning the vehicle alarm on.";
+    }
+    
+    default String turnAlarmOff() {
+        return "Turning the vehicle alarm off.";
+    }
+}
+
+class Car implements Vehicle, Alarm {
+    //  the code simply won't compile, as there's a conflict caused by multiple interface inheritance
+}
+
+class Car implements Vehicle, Alarm {
+    @Override
+    public String turnAlarmOn() {
+         return Vehicle.super.turnAlarmOn() + " " + Alarm.super.turnAlarmOn(); //  possible to make the Car class use both sets of default methods
+    }
+    
+    @Override
+    public String turnAlarmOff() {
+        return Vehicle.super.turnAlarmOff() + " " + Alarm.super.turnAlarmOff();
+    }
+}
+</pre>
+
+* Rule 2: When a class implements a interface that extends another interface which define the same default methods, then immediate interface's default method will be invoked.
+<pre>
+interface Alarm {
+    default String turnAlarmOn() {
+        return "Turning the alarm on.";
+    }
+
+    default String turnAlarmOff() {
+        return "Turning the alarm off.";
+    }
+}
+
+interface Vehicle extends Alarm {
+    default String turnAlarmOn() {
+        return "Turning the vehicle alarm on.";
+    }
+
+    default String turnAlarmOff() {
+        return "Turning the vehicle alarm off.";
+    }
+}
+
+class Car implements Vehicle, Alarm {
+
+}
+
+public class TestClass {
+    public static void main(String[] args) {
+        Alarm a = new Car();
+        System.out.println(a.turnAlarmOn());
+    }
 }
 </pre>
 
