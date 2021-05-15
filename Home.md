@@ -3,6 +3,11 @@
 ## Operator Precendence
 ![Operator Precendence](https://qphs.fs.quoracdn.net/main-qimg-0755200da1dbafd34d3b0909ec3a2369-c)
 
+## switch case acceptable types:
+ `byte, short, char, int, Byte, Short, Character, Integer`
+
+ `String, or an enum`
+
 ## char
 * The final primitive data type to look at is char. Also called a character, char is a **16-bit unsigned integer** representing a **Unicode-encoded character**. Its range is from **0 to 65,535**. It won't accept negative integers.
 
