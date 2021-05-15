@@ -3,6 +3,10 @@
 ## Operator Precendence
 ![Operator Precendence](https://qphs.fs.quoracdn.net/main-qimg-0755200da1dbafd34d3b0909ec3a2369-c)
 
+## String intern
+ 1. Java maintains a pool of strings, which is initially empty, but is filled gradually as and when the program uses constant strings. All literal strings and string-valued constant expressions go into this pool. Strings in this pool are said to be "interned". For example, in the given code, "OCP Java 11" is a string literal and thefore goes into this interned pool of string. But new String(examName); is neither a String literal nor a string-valued constant expression (constant expressions that returns a string such as "hello"+" world"), and therefore, it creates a new String object outside this string pool.  
+2. When the intern method is invoked on a String reference, if the pool already contains a string equal to this String object as determined by the equals(Object) method, then the string from the pool is returned. Otherwise, a new String object containing the same characters is added to the pool and a reference to this String object is returned.
+
 ## String.replace
 1. replace(char oldChar, char newChar) method returns the same String object if both the parameters are same, i.e. if there is no change. Thus, "String" == "String".replace('g', 'g') will return true. 
 2. replace(CharSequence oldSeq,  CharSequence newSeq) method returns a new String object even if there is no change after replacement. Thus, "String" == "String".replace("g", "g") will return false.
