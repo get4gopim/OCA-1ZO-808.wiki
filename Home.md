@@ -3,6 +3,10 @@
 ## Operator Precendence
 ![Operator Precendence](https://qphs.fs.quoracdn.net/main-qimg-0755200da1dbafd34d3b0909ec3a2369-c)
 
+## String.replace
+1. replace(char oldChar, char newChar) method returns the same String object if both the parameters are same, i.e. if there is no change. Thus, "String" == "String".replace('g', 'g') will return true. 
+2. replace(CharSequence oldSeq,  CharSequence newSeq) method returns a new String object even if there is no change after replacement. Thus, "String" == "String".replace("g", "g") will return false.
+
 ## switch case acceptable types:
  `byte, short, char, int, Byte, Short, Character, Integer`
 
