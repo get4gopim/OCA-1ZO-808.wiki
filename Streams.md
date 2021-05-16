@@ -80,3 +80,35 @@ Result: `{false=[11, 13, 15], true=[10, 12, 14]}`
 * DoublePredicate - boolean test(double value); - similarly LongPredicate, IntPredicate follows
 
 * UnaryOperator - identity(); - similarly Double, Int, LongUnaryOperator
+
+## Collectors
+<pre>
+List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
+                new Employee("", LocalDate.of(1988, 5, 19)));
+
+       Predicate&lt;Employee> predicate = (Employee e) -> e.bday.isBefore(IsoChronology.INSTANCE.date(1989, 1, 1));
+
+       TreeSet&lt;String> ts = roster.stream()
+                .collect(Collectors.partitioningBy(predicate))
+               .get(true)
+               .stream()
+               .map(x -> x.name)
+               .collect(Collectors.toCollection(TreeSet::new));
+
+        Map&lt;Boolean, List<Employee>> s2 = roster.stream().collect(Collectors.partitioningBy(predicate));
+        Map&lt;Boolean, Set<Employee>> s3 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.toSet()));
+        Map&lt;Boolean, Long> s1 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.counting()));
+
+        Map&lt;String, List<Employee>> s4 = roster.stream().collect(Collectors.groupingBy(b -> b.name));
+        Map&lt;String, Set<Employee>> s5 = roster.stream().collect(Collectors.groupingBy(b -> b.name, Collectors.toSet()));
+
+        List&lt;String> s6 = roster.stream().collect(Collectors.mapping(b -> b.name, Collectors.toList()));
+
+        Map&lt;String, LocalDate> s7 = roster.stream().collect(Collectors.toMap(x -> x.name, x -> x.bday));
+
+        List&lt;Employee> s8 = roster.stream().collect(Collectors.filtering(predicate, Collectors.toList()));
+        List&lt;Employee> s9 = roster.stream().filter(predicate).collect(Collectors.toList());
+
+       String str = roster.stream().filter(predicate).map(x -> x.name).collect(Collectors.joining());
+
+</pre>
