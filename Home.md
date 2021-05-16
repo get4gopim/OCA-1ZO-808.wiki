@@ -177,7 +177,7 @@ try(stmt = c.createStatement();) { // It will not compile, it should be either :
 * Thus, close() method will be invoked on all resources specified in the try with resource block even through the try block encounters an exception. 
 * In this case, three resources have been specified - d1, d2, and d3 (d1 is not instantiated in the try with resource block, but that is ok) and so, the close() method will be invoked on d3, d2, and d1 (in that order).
 * Resources are closed in the reverse order of their declaration in the try clause (or creation, if they are created in the try clause).
-* Closeable extends AutoCloseable.
+* Closeable extends AutoCloseable. (both are interfaces). AutoCloseable is parent.
 * e.getSuppressed():  other than try wiht resources this will be empty only.
 
 ### Exceptions
