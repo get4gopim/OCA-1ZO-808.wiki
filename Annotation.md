@@ -96,6 +96,7 @@ public class Test {
 * Compiler doesn't issue any warning for codes tagged with @Deprecated annotation. Usage of deprecated methods in calling class or @Overrideed method will give warning by compiler.
 
 * @Override can only be used on instance methods.
+* When **base class constructor is @Deprecated** then sub class constructor will give warnings. To avoid that sub class constructor can be annotated with @SuppressWarnings("deprecation").
 
 ### SuppressWarnings
 
