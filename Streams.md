@@ -81,6 +81,11 @@ Result: `{false=[11, 13, 15], true=[10, 12, 14]}`
 
 * UnaryOperator - identity(); - similarly Double, Int, LongUnaryOperator
 
+* BinaryOperator - similarly Double, Int, LongBinaryOperator - applyAsDouble, applyAsInt, applyAsLong
+<pre>
+double applyAsDouble(double left, double right);
+</pre>
+
 ## Collectors
 <pre>
 List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
