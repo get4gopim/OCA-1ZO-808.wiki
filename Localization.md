@@ -81,7 +81,7 @@ Locale loc = new Locale ("", "", ""); // OK
 * Format of resource bundle properties file is:
 <pre>
 key1=value1
-key2=value2
+key2=Hello World
 </pre>
 > * There must be a newline between 2 pairs of key and value. Colon(:) and Semicolon(;) are not used as separators.
 > * Even if value has space in between, double quotes are **NOT** used.
