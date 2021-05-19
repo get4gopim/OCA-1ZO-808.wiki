@@ -64,7 +64,7 @@ System.out.println( amount + " " + amount2 );
 * Locale.Category is an enum for locale categories with two values - DISPLAY and FORMAT.
 * Locale.getDefault() - to get default locale of the machine
 
-`There is no such method called Locale.getDefaultLocale() and System.getDefaultLocale()`
+`There is no such method called Locale.getDefaultLocale() and System.getDefaultLocale() and Locale.getInstance()`
 
 * There are no setCountry(...) and setLanguage(...) methods defined in Locale class.
 
