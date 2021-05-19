@@ -62,7 +62,9 @@ System.out.println( amount + " " + amount2 );
 1. static void setDefault(Locale newLocale): Sets the default locale for this instance of the Java Virtual Machine.  
 1. static void setDefault(Locale.Category category, Locale newLocale): Sets the default locale for the specified Category for this instance of the Java Virtual Machine.
 * Locale.Category is an enum for locale categories with two values - DISPLAY and FORMAT.
+* Locale.getDefault() - to get default locale of the machine
 
+`There is no such method called Locale.getDefaultLocale() and System.getDefaultLocale()`
 
 * There are no setCountry(...) and setLanguage(...) methods defined in Locale class.
 
