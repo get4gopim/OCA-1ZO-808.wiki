@@ -36,7 +36,9 @@
 
 ### setNull
 
-* 'ps.setNull(4, java.sql.Types.VARCHAR);'
+* PreparedStatement has a setNull method that can be used to set a column value to null.
+
+`ps.setNull(4, java.sql.Types.VARCHAR);`
 * You can also set a column value to null using `ps.setString(2, null)` or `ps.setObject(2, null, Types.VARCHAR)`  or `ps.setObject(2, null, JDBCType.VARCHAR)`. 
 * You may also use the two argument setObject method to set a column value to null however, not all databases allow for a non-typed Null to be sent to the backend. For maximum portability, the setNull or the setObject(int parameterIndex, Object x, int sqlType) method should be used instead of setObject(int parameterIndex, Object x).  
 * You cannot use the set<primitive> methods (for example, setInt/setLong/setDouble) to set a column value to null. For example, ps.setInt(2, null) will not compile and ps.setInt(2, refInteger) will throw a NullPointerException if refInteger is null because of unboxing.
