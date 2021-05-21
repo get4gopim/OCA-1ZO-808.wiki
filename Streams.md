@@ -106,6 +106,8 @@ List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
 
         Map&lt;String, List<Employee>> s4 = roster.stream().collect(Collectors.groupingBy(b -> b.name));
         Map&lt;String, Set<Employee>> s5 = roster.stream().collect(Collectors.groupingBy(b -> b.name, Collectors.toSet()));
+        Map&lt;String, Set<String>> s12 = roster.stream().collect(Collectors.groupingBy(b -> b.getName(), 
+                Collectors.mapping(Employee::getName, Collectors.toSet()) ));
 
         List&lt;String> s6 = roster.stream().collect(Collectors.mapping(b -> b.name, Collectors.toList()));
 
