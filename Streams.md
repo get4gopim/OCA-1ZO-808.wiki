@@ -87,6 +87,12 @@ double applyAsDouble(double left, double right);
 </pre>
 
 ## Collectors
+* mapping and filtering method always accepts two params:
+1. mapper – a function to be applied to the input elements
+1. downstream – a collector which will accept mapped values
+
+* partitioningBy and groupingBy will accept either one param or two param with collector downstream.
+
 <pre>
 List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
                 new Employee("", LocalDate.of(1988, 5, 19)));
