@@ -102,6 +102,8 @@ List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
 
         Map&lt;Boolean, List&lt;Employee>> s2 = roster.stream().collect(Collectors.partitioningBy(predicate));
         Map&lt;Boolean, Set&lt;Employee>> s3 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.toSet()));
+        Map&lt;Boolean, Set&lt;String>> s13 = roster.stream().collect(Collectors.partitioningBy(predicate, 
+                Collectors.mapping(Employee::getName, Collectors.toSet()) ));
         Map&lt;Boolean, Long> s1 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.counting()));
 
         Map&lt;String, List&lt;Employee>> s4 = roster.stream().collect(Collectors.groupingBy(b -> b.name));
