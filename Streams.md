@@ -112,6 +112,8 @@ List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
         Map&lt;String, LocalDate> s7 = roster.stream().collect(Collectors.toMap(x -> x.name, x -> x.bday));
 
         List&lt;Employee> s8 = roster.stream().collect(Collectors.filtering(predicate, Collectors.toList()));
+        Set&lt;String> s10 = roster.stream()
+                .collect( Collectors.filtering( predicate, Collectors.mapping(Employee::getName, Collectors.toSet()) ) );
         List&lt;Employee> s9 = roster.stream().filter(predicate).collect(Collectors.toList());
 
        String str = roster.stream().filter(predicate).map(x -> x.name).collect(Collectors.joining());
