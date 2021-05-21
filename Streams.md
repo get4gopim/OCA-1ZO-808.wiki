@@ -100,13 +100,13 @@ List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
                .map(x -> x.name)
                .collect(Collectors.toCollection(TreeSet::new));
 
-        Map&lt;Boolean, List<Employee>> s2 = roster.stream().collect(Collectors.partitioningBy(predicate));
-        Map&lt;Boolean, Set<Employee>> s3 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.toSet()));
+        Map&lt;Boolean, List&lt;Employee>> s2 = roster.stream().collect(Collectors.partitioningBy(predicate));
+        Map&lt;Boolean, Set&lt;Employee>> s3 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.toSet()));
         Map&lt;Boolean, Long> s1 = roster.stream().collect(Collectors.partitioningBy(predicate, Collectors.counting()));
 
-        Map&lt;String, List<Employee>> s4 = roster.stream().collect(Collectors.groupingBy(b -> b.name));
-        Map&lt;String, Set<Employee>> s5 = roster.stream().collect(Collectors.groupingBy(b -> b.name, Collectors.toSet()));
-        Map&lt;String, Set<String>> s12 = roster.stream().collect(Collectors.groupingBy(b -> b.getName(), 
+        Map&lt;String, List&lt;Employee>> s4 = roster.stream().collect(Collectors.groupingBy(b -> b.name));
+        Map&lt;String, Set&lt;Employee>> s5 = roster.stream().collect(Collectors.groupingBy(b -> b.name, Collectors.toSet()));
+        Map&lt;String, Set&lt;String>> s12 = roster.stream().collect(Collectors.groupingBy(b -> b.getName(), 
                 Collectors.mapping(Employee::getName, Collectors.toSet()) ));
 
         List&lt;String> s6 = roster.stream().collect(Collectors.mapping(b -> b.name, Collectors.toList()));
