@@ -121,6 +121,16 @@ List &lt;Employee> roster = List.of(new Employee("", LocalDate.of(1982, 8, 13)),
         Map&lt;String, Set&lt;String>> s12 = roster.stream().collect(Collectors.groupingBy(b -> b.getName(), 
                 Collectors.mapping(Employee::getName, Collectors.toSet()) ));
 
+        // find Employee with highest salary for each nieighbourHood.
+        Map&lt;String, Optional&lt;Emp>> result1 = roaster.stream()
+                .collect(Collectors.groupingBy(Emp::getNeighborhood,
+                        Collectors.maxBy( Comparator.comparing(Emp::getSalary) )));
+
+        // another variant of above
+        Map&lt;String, Optional&lt;Emp>> result = roaster.stream()
+                .collect(Collectors.groupingBy(Emp::getNeighborhood,
+                        Collectors.maxBy( (x,y) ->  x.getSalary() - y.getSalary() )));
+
         List&lt;String> s6 = roster.stream().collect(Collectors.mapping(b -> b.name, Collectors.toList()));
 
         Map&lt;String, LocalDate> s7 = roster.stream().collect(Collectors.toMap(x -> x.name, x -> x.bday));
