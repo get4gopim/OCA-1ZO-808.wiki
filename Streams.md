@@ -68,6 +68,9 @@ var mapBooks = books.stream()
 Result: `{false=[11, 13, 15], true=[10, 12, 14]}`
 
 ## Functional Interfaces - only one method
+* A functional interface is an interface that contains exactly one abstract method. 
+* It may contain zero or more default methods and/or static methods in addition to the abstract method. Because a functional interface contains exactly one abstract method, you can omit the name of that method when you implement it using a lambda expression.
+
 * Supplier - T get();
 * DoubleSupplier - getAsDouble(); - similarly BooleanSupplier, LongSupplier, IntSupplier follows
 
