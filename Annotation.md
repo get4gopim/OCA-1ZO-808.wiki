@@ -171,6 +171,8 @@ Account acct = @Interned new Account();
 
 ### @SafeVarargs
 
+* This is to suppress possible heap pollution warnings.
+
 @SafeVarargs annotation can be applied to **methods and constructors** only it causes error if:
 
 - If it is applied to a fixed arity method/constructor
