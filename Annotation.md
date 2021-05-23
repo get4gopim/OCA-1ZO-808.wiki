@@ -249,3 +249,17 @@ public void display() {
 
 }
 </pre>
+
+## Apply @SuppressWarnings("rawtypes") 
+* The "rawtypes" warning is issued when you use a parameterized class without a type parameter. 
+* For example, 
+
+`List al = new ArrayList();` 
+
+Here, List and ArrayList are parameterized classes and you should specify the type parameter in the declaration and instantiation 
+i.e. `List<String> al = new ArrayList<>();`  The "unchecked" warning is issued where a compiler is not able to check the type safety of the operation. For example: 
+ 
+<pre>
+List al = new ArrayList(); // rawtypes warning here
+al.add(""); // unchecked warning here
+</pre>
