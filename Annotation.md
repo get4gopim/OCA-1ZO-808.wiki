@@ -115,6 +115,20 @@ static void doElements(List l) {
 </pre>
 * In the given code, since the variable l uses a raw List, the compiler cannot know what kind of elements this list is supposed to contain. So, when you try to add a String to it, the compiler thinks that this might corrupt the list and generates a warning. If you are sure that it is ok to add strings to this list, you can apply @SuppressWarnings("unchecked") to the method to suppress this warning.
 
+### Apply @SuppressWarnings("rawtypes") 
+* The "rawtypes" warning is issued when you use a parameterized class without a type parameter. 
+* For example, 
+
+`List al = new ArrayList();` 
+
+Here, List and ArrayList are parameterized classes and you should specify the type parameter in the declaration and instantiation 
+i.e. `List<String> al = new ArrayList<>();`  The "unchecked" warning is issued where a compiler is not able to check the type safety of the operation. For example: 
+ 
+<pre>
+List al = new ArrayList(); // rawtypes warning here
+al.add(""); // unchecked warning here
+</pre>
+
 ### Allowed Annotation
 * While using applying annotation to lambda parameter, the type of the parameter must also be present.
 * Lamda input params can be annotated, one can be annotated and other can be normal.
@@ -248,18 +262,4 @@ public void display() {
 public void display() {
 
 }
-</pre>
-
-## Apply @SuppressWarnings("rawtypes") 
-* The "rawtypes" warning is issued when you use a parameterized class without a type parameter. 
-* For example, 
-
-`List al = new ArrayList();` 
-
-Here, List and ArrayList are parameterized classes and you should specify the type parameter in the declaration and instantiation 
-i.e. `List<String> al = new ArrayList<>();`  The "unchecked" warning is issued where a compiler is not able to check the type safety of the operation. For example: 
- 
-<pre>
-List al = new ArrayList(); // rawtypes warning here
-al.add(""); // unchecked warning here
 </pre>
