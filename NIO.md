@@ -91,6 +91,24 @@ throws java.io.IOException`
 * Opens a directory, returning a DirectoryStream to iterate over the entries in the directory. 
 * The elements returned by the directory stream's iterator are of type Path, each one representing an entry in the directory. 
 
+String representation of the path is matched using a limited pattern language that resembles regular expressions but with a simpler syntax. 
+
+For example:
+
+<pre>
+DirectoryStream<Path> ds = Files.newDirectoryStream(dir, "*.{gif,jpeg}");
+</pre>
+
+* *.java : Matches a path that represents a file name ending in .java
+
+* *.* : Matches file names containing a dot
+
+* *.{java,class} : Matches file names ending with .java or .class
+
+* foo.? : Matches file names starting with foo. and a single character extension
+
+
+
 ### Path.subpath(beginIndex, endIndex) 
 * Returns a relative Path that is a subsequence of the name elements of this path.
 * The beginIndex and endIndex parameters specify the subsequence of name elements. 
@@ -98,6 +116,7 @@ throws java.io.IOException`
 * The returned Path object has the name elements that begin at beginIndex and extend to the element at index endIndex-1.
 * beginIndex – the index of the first element, inclusive 
 * endIndex – the index of the last element, exclusive
+
 
 <pre>
 Path p1 = Paths.get("/home/get4gopi/1z0-819-1.ets");
