@@ -50,7 +50,7 @@ public class Calculator {
     public static void main(String[] args) {         
               double principle = 100;         
               int interestrate = 5;         
-              double amount = compute(principle, x->x*interestrate);     
+              double amount = compute(principle, x -> x * interestrate);     
      }          
 
      // INSERT CODE HERE 
