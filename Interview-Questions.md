@@ -1,3 +1,4 @@
+## Q1
 
 Given:
 
@@ -22,3 +23,17 @@ Comparator&lt;Book> c1 =  (b1, b2)->b1.getGenre().compareTo(b2.getGenre()); //1
 books.stream().sorted(c1.thenComparing(Book::getTitle)); //2
 System.out.println(books);
 </pre>
+
+## Q2
+
+What will the following code print when run?  
+
+<pre>    
+String[] sa = { "charlie", "bob", "andy", "dave" };     
+var ls = Arrays.asList(sa);     
+ls.sort((var a, var b) -> a.compareTo(b));     
+System.out.println(sa[0] + " " + ls.get(0));
+</pre>
+
+
+// var ls = new ArrayList&lt;String>(Arrays.asList(sa));
