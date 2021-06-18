@@ -38,3 +38,22 @@ System.out.println(sa[0] + " " + ls.get(0));
 ## Q3
 
 // var ls = new ArrayList&lt;String>(Arrays.asList(sa));
+
+## Q4
+
+What can be inserted in the below code to compile and run?
+
+<pre>
+//assume appropriate imports 
+
+public class Calculator {     
+    public static void main(String[] args) {         
+              double principle = 100;         
+              int interestrate = 5;         
+              double amount = compute(principle, x->x*interestrate);     
+     }          
+
+     // INSERT CODE HERE 
+
+}
+</pre>
