@@ -35,5 +35,6 @@ ls.sort((var a, var b) -> a.compareTo(b));
 System.out.println(sa[0] + " " + ls.get(0));
 </pre>
 
+## Q3
 
 // var ls = new ArrayList&lt;String>(Arrays.asList(sa));
