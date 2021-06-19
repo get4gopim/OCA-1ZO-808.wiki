@@ -186,3 +186,18 @@ lines.forEach(s -> System.out.println(s));
 ### De-Serialization
 * During deserialization, the constructor of the class (or any static or instance blocks) is not executed.
 * However, if the super class does not implement Serializable, its constructor is called. 
+
+## Serialization - Customization
+* readObject and writeObject can be used to customize. This will be private modifiers.
+
+<pre>
+    private void readObject(ObjectInputStream stream)
+            throws IOException, ClassNotFoundException {
+        System.out.println("Deserial");
+    }
+
+    private void writeObject(ObjectOutputStream stream)
+            throws IOException, ClassNotFoundException {
+        System.out.println("Serial");
+    }
+</pre>
