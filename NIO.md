@@ -184,8 +184,8 @@ lines.forEach(s -> System.out.println(s));
 * if the class doesn't implements serializable (marker interface) then it will throw runtime exception.
 
 ### De-Serialization
-* During deserialization, the constructor of the class (or any static or instance blocks) is not executed.
-* However, if the super class does not implement Serializable, its constructor is called. 
+* During deserialization, **the constructor of the class (or any static or instance blocks) is not execute**.
+* However, if the **super class does not implement Serializable, its constructor is called**. 
 
 ## Serialization - Customization
 * readObject and writeObject can be used to customize. This will be private modifiers.
