@@ -45,6 +45,12 @@ The number of elements covered by the stream source, a List, is known and the in
 
 * map stream can be operated via entryKeySet() or values() set.
 
+## Stream.sorted()
+* It has two flavours - with parameter Comparator and without.
+* Returns a stream consisting of the elements of this stream, sorted according to natural order. 
+* If the elements of this stream are not Comparable, a *java.lang.ClassCastException* may be thrown when the terminal operation is executed.
+
+
 ## Peak
 * peek(Consumer) is an intermediate function.
 * Streams are lazily evaluated, which means for finite streams, if terminal operations such as: forEach, toArray, reduce, collect, sum, min, max, average etc. are not present, the given stream pipeline is not evaluated and hence peek() method doesn't do anything.
