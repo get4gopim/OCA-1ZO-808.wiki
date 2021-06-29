@@ -57,3 +57,25 @@ public class Calculator {
 
 }
 </pre>
+
+## Q5
+
+Which interface from java.util.function package should be used to refactor this code? And How ?
+
+<pre>
+interface AmountValidator {
+    public boolean checkAmount(double value);
+}
+
+public class TestMain {
+    public void updateBalance(double bal) {
+        
+        boolean isOK = new AmountValidator() {
+            public boolean checkAmount(double val) {
+                return val >= 0.0;
+            }
+        }.checkAmount(bal);
+
+    }
+}
+</pre>
