@@ -79,3 +79,38 @@ public class TestMain {
     }
 }
 </pre>
+
+## Q6
+
+Given:
+
+<pre>
+class Person {
+    private String name;
+    private int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }     
+    
+    //getters/setters not shown
+}
+</pre>
+
+What will the following code print? 
+
+<pre>
+
+List&lt;Person> friends = Arrays.asList(new Person("Bob", 31), 
+                new Person("Paul", 32), 
+                new Person("John", 33));
+        
+double averageAge = friends.stream()
+                .filter(f -> f.getAge() < 30)
+                .mapToInt(f -> f.getAge())
+                .average().getAsDouble();
+        
+System.out.println(averageAge);
+
+</pre>
