@@ -1,3 +1,6 @@
+# General
+* Inserting null key or null in a ConcurrentHashMap will throw a NullPointerException.
+
 # Deque
 
 * Deque is an important interface for the exam. To answer the questions, you must remember that a **Deque can act as a Queue as well as a Stack**. 
