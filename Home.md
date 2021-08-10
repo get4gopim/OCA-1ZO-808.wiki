@@ -160,7 +160,7 @@ Subclass overrides the methods of superclass but it hides the variables of super
 > If the superclass method declares an exception, subclass overridden method can declare <u>same, subclass exception or no exception<u> but cannot declare parent exception.
 
 ### Try With Resources
-* A try-with-resources statement can have catch as well as finally blocks but does not require either. For example, the following is a valid try-with-resources statement:  
+* A try-with-resources statement can have catch as well as finally blocks **but does not require either**. For example, the following is a valid try-with-resources statement:  
 
 <pre>
 Resourse r1  = //get an AutoCloseable object 
