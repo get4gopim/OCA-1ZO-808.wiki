@@ -160,6 +160,16 @@ Subclass overrides the methods of superclass but it hides the variables of super
 > If the superclass method declares an exception, subclass overridden method can declare <u>same, subclass exception or no exception<u> but cannot declare parent exception.
 
 ### Try With Resources
+* A try-with-resources statement can have catch as well as finally blocks but does not require either. For example, the following is a valid try-with-resources statement:  
+
+<pre>
+Resourse r1  = //get an AutoCloseable object 
+try(r1){   
+    //do something with r1 
+} 
+//no catch, no finally here
+</pre>
+
 * The auto-closeable variables defined in the try-with-resources statement are implicitly final. Thus, they cannot be reassigned.
 
 * The type of the resource must be specified in the try itself. Since Java 9 - it now allows you to use a variable declared before the try statement in the try-with-resource block as long as it is final or effectively final.
